@@ -485,6 +485,8 @@
         /* ============================ Modals ============================ */
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(18,32,22,0.6); backdrop-filter: blur(3px); z-index: 9999; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; padding: 20px; }
         .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-overlay.show.ausblenden { opacity: 0; transition: opacity 0.45s ease; }
+        #successModal .modal-text { margin-bottom: 4px; }
         .modal-content { background: var(--paper); padding: 16px; max-width: 460px; width: 100%; border: 1px solid var(--green); box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
         .modal-inner { border: 1px solid var(--line); padding: 36px 30px; text-align: center; position: relative; }
         @keyframes modal-pop { 0% { opacity: 0; transform: translateY(20px) scale(0.96); } 100% { opacity: 1; transform: none; } }
@@ -1013,8 +1015,7 @@
                     </g>
             </svg>
             <h3 class="modal-title" id="successModalTitle">Danke für Deine Nachricht!</h3>
-            <p class="modal-text">Wir haben Deine Anfrage erhalten und melden uns in Kürze bei Dir. Dir zu Ehren drei Salutschüsse. Gut Schuss!</p>
-            <button type="button" class="btn btn-primary" id="closeModal" style="width:100%; justify-content:center;">Verstanden</button>
+            <p class="modal-text">Wir haben Deine Anfrage erhalten und melden uns in Kürze bei Dir.</p>
         </div></div>
     </div>
 
@@ -1169,10 +1170,13 @@
         // Danke-Fenster mit Salutschüssen; Vorschau ohne Abschicken: ?salut an die Adresse hängen
         function dankeZeigen(){
             const s = document.querySelector('.salut'); s.classList.remove('los'); void s.getBoundingClientRect(); s.classList.add('los');
-            openModal(document.getElementById('successModal'), document.getElementById('closeModal'));
+            const m = document.getElementById('successModal'), inhalt = m.querySelector('.modal-content');
+            clearTimeout(dankeZeigen.uhr); m.classList.remove('ausblenden'); inhalt.tabIndex = -1;
+            openModal(m, inhalt);
+            // blendet nach 3,5 s von selbst aus (wie bei der Thuringia), bis dahin sind alle drei Schüsse gefallen
+            dankeZeigen.uhr = setTimeout(() => { m.classList.add('ausblenden'); setTimeout(() => { closeModal(m); m.classList.remove('ausblenden'); }, 450); }, 3500);
         }
         if(new URLSearchParams(location.search).has('salut')) setTimeout(dankeZeigen, 400);
-        document.getElementById('closeModal').addEventListener('click', () => closeModal(document.getElementById('successModal')));
         document.getElementById('successModal').addEventListener('click', function(e){ if(e.target===this) closeModal(this); });
     </script>
 </body>
