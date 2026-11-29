@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Interner Bereich der A.S.G. zu Berlin: Jahresprogramm pflegen.">
+    <title>Intern · Jahresprogramm | A.S.G. zu Berlin</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231c4530'/%3E%3Cg fill='none' stroke='%23c2a049' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <header class="kopf">
+        <div class="kopf-innen">
+            <a class="marke" href="../">A.S.G. <small>zu Berlin · Intern</small></a>
+            <nav class="kopf-nav">
+                <a href="../#programm" target="_blank" rel="noopener">Öffentliche Seite ansehen</a>
+                <button type="button" class="link-knopf" id="einstellungenKnopf">Speicherort</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="seite">
+        <div class="titelzeile">
+            <div>
+                <p class="dachzeile">Interner Bereich</p>
+                <h1>Jahresprogramm</h1>
+                <p class="untertitel">Termine anlegen, ändern und veröffentlichen. Die Website und das Kalender-Abo übernehmen sie nach dem Speichern.</p>
+            </div>
+            <div class="aktionen">
+                <button type="button" class="knopf" id="neuKnopf">+ Termin</button>
+                <button type="button" class="knopf knopf-zweit" id="serieKnopf">+ Serie</button>
+            </div>
+        </div>
+
+        <div class="leiste">
+            <label class="feld-inline">Jahr
+                <select id="jahrWahl"></select>
+            </label>
+            <label class="feld-inline"><input type="checkbox" id="vergangeneZeigen"> vergangene zeigen</label>
+            <span class="leiste-luecke"></span>
+            <span class="status" id="status" role="status" aria-live="polite"></span>
+            <button type="button" class="knopf knopf-gruen" id="speichernKnopf" disabled>Veröffentlichen</button>
+        </div>
+
+        <div id="wiederherstellen" class="hinweis" hidden></div>
+        <div id="liste" class="liste"><p class="leer">Lade Termine …</p></div>
+    </main>
+
+    <!-- Termin bearbeiten -->
+    <dialog id="terminDialog" class="dialog">
+        <form method="dialog" id="terminForm" novalidate>
+            <h2 id="terminDialogTitel">Neuer Termin</h2>
+            <div class="raster">
+                <label class="feld breit">Titel *<input name="title" required maxlength="120" placeholder="z. B. Quartalsschießen Frühjahr"></label>
+                <label class="feld">Datum *<input type="date" name="dateStart" required></label>
+                <label class="feld">bis (mehrtägig)<input type="date" name="dateEnd"></label>
+                <label class="feld">Beginn<input type="time" name="zeitStart"><small>leer = Uhrzeit folgt</small></label>
+                <label class="feld">Ende<input type="time" name="zeitEnde"><small>optional</small></label>
+                <label class="feld breit check"><input type="checkbox" name="allDay"> ganztägig</label>
+                <label class="feld">Ort<input name="location" list="orte" maxlength="80" placeholder="z. B. BSG"></label>
+                <label class="feld">Adresse<input name="address" maxlength="140" placeholder="Straße Nr., PLZ Ort"></label>
+                <fieldset class="feld breit kategorien" id="kategorien"><legend>Art des Termins</legend></fieldset>
+                <label class="feld breit">Beschreibung<textarea name="description" rows="4" maxlength="1200" placeholder="Was erwartet die Gäste? Anmeldung, Kleiderordnung, Kosten …"></textarea></label>
+            </div>
+            <p class="fehler" id="terminFehler" role="alert"></p>
+            <div class="dialog-knoepfe">
+                <button type="button" class="knopf knopf-gefahr" id="loeschenKnopf">Löschen</button>
+                <span class="leiste-luecke"></span>
+                <button type="button" class="knopf knopf-zweit" value="abbrechen" id="terminAbbrechen">Abbrechen</button>
+                <button type="submit" class="knopf" value="ok">Übernehmen</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Serie anlegen -->
+    <dialog id="serieDialog" class="dialog">
+        <form method="dialog" id="serieForm" novalidate>
+            <h2>Serie anlegen</h2>
+            <p class="dialog-text">Legt regelmäßige Termine auf einmal an, z. B. den Stammtisch an jedem 2. Mittwoch. Einzelne Termine kannst Du danach noch ändern oder löschen.</p>
+            <div class="raster">
+                <label class="feld breit">Titel *<input name="title" required maxlength="120" value="Monatstreffen / Stammtisch"></label>
+                <label class="feld">Woche im Monat
+                    <select name="woche"><option value="1">1.</option><option value="2" selected>2.</option><option value="3">3.</option><option value="4">4.</option><option value="-1">letzter</option></select>
+                </label>
+                <label class="feld">Wochentag<select name="wochentag"></select></label>
+                <label class="feld">von Monat<input type="month" name="von" required></label>
+                <label class="feld">bis Monat<input type="month" name="bis" required></label>
+                <label class="feld">Beginn<input type="time" name="zeitStart" value="18:00"></label>
+                <label class="feld">Ende<input type="time" name="zeitEnde"></label>
+                <label class="feld">Ort<input name="location" list="orte" value="BSG"></label>
+                <label class="feld">Adresse<input name="address" value="Oderstraße 18, 12051 Berlin"></label>
+                <fieldset class="feld breit kategorien" id="serieKategorien"><legend>Art des Termins</legend></fieldset>
+                <label class="feld breit">Beschreibung<textarea name="description" rows="3" maxlength="1200"></textarea></label>
+                <label class="feld breit">Monate auslassen<input name="ohne" placeholder="z. B. 7, 8 für Juli und August"></label>
+            </div>
+            <p class="vorschau" id="serieVorschau"></p>
+            <p class="fehler" id="serieFehler" role="alert"></p>
+            <div class="dialog-knoepfe">
+                <span class="leiste-luecke"></span>
+                <button type="button" class="knopf knopf-zweit" id="serieAbbrechen">Abbrechen</button>
+                <button type="submit" class="knopf">Termine anlegen</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Speicherort -->
+    <dialog id="einstellungenDialog" class="dialog">
+        <form method="dialog" id="einstellungenForm">
+            <h2>Speicherort</h2>
+            <div class="raster">
+                <label class="feld breit">Veröffentlichen über
+                    <select name="speicher">
+                        <option value="github">GitHub (Entwurf auf GitHub Pages)</option>
+                        <option value="server">Eigener Server (api.php)</option>
+                        <option value="datei">Dateien herunterladen</option>
+                    </select>
+                </label>
+                <div class="breit modus" data-modus="github">
+                    <p class="dialog-text">Einmalig einen <strong>Fine-grained Token</strong> anlegen: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained, nur Repository <code id="repoName"></code>, Berechtigung <em>Contents: Read and write</em>. Der Schlüssel bleibt nur in diesem Browser.</p>
+                    <label class="feld">GitHub-Schlüssel<input type="password" name="token" autocomplete="off" placeholder="github_pat_…"></label>
+                </div>
+                <div class="breit modus" data-modus="server"><p class="dialog-text">Speichert über <code>api.php</code> auf dem eigenen Webspace. Der Ordner <code>intern/</code> muss dort per Passwort geschützt sein (siehe LIESMICH.md).</p></div>
+                <div class="breit modus" data-modus="datei"><p class="dialog-text">„Veröffentlichen“ lädt <code>events.json</code> und <code>jahresplan.ics</code> herunter. Beide Dateien in den Ordner der Website hochladen.</p></div>
+            </div>
+            <div class="dialog-knoepfe">
+                <button type="button" class="knopf knopf-zweit" id="tokenVergessen">Schlüssel entfernen</button>
+                <span class="leiste-luecke"></span>
+                <button type="submit" class="knopf">Fertig</button>
+            </div>
+        </form>
+    </dialog>
+
+    <datalist id="orte"></datalist>
+
+    <script src="../assets/kalender.js"></script>
+    <script src="konfig.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>
