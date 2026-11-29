@@ -1,0 +1,62 @@
+{
+  "semester": "Termine 2026",
+  "quelle": "Terminplan 2025/26, Planungsstand 19.09.2025",
+  "events": [
+    {
+      "id": "2026-10-14-stammtisch",
+      "title": "Monatstreffen / Stammtisch",
+      "dateStart": "2026-10-14",
+      "dateEnd": null,
+      "timeDisplay": "18:00",
+      "timeIcal": "180000",
+      "allDay": false,
+      "location": "BSG",
+      "address": "Oderstraße 18, 12051 Berlin",
+      "color": "purple",
+      "category": "Stammtisch",
+      "description": "Unser Monatstreffen am 2. Mittwoch in den Räumen der Berliner Schützen-Gesellschaft. Locker, offen und ohne Anmeldung."
+    },
+    {
+      "id": "2026-11-11-quartalsschiessen-herbst",
+      "title": "Quartalsschießen Herbst & Weihnachtsfeier",
+      "dateStart": "2026-11-11",
+      "dateEnd": null,
+      "timeDisplay": "Uhrzeit folgt",
+      "timeIcal": null,
+      "allDay": true,
+      "location": "BSG",
+      "address": "Oderstraße 18, 12051 Berlin",
+      "color": "green",
+      "category": "Schießsport",
+      "description": "Quartalsschießen Herbst, danach Weihnachtsfeier mit Jahresehrung."
+    },
+    {
+      "id": "2026-11-21-stiftungsfest",
+      "title": "2. Stiftungsfest",
+      "dateStart": "2026-11-21",
+      "dateEnd": null,
+      "timeDisplay": "Uhrzeit folgt",
+      "timeIcal": null,
+      "allDay": true,
+      "location": "BSG",
+      "address": "Oderstraße 18, 12051 Berlin",
+      "color": "orange",
+      "category": "Stiftungsfest",
+      "description": "Das 2. Stiftungsfest der A.S.G. zu Berlin mit Kneipe."
+    },
+    {
+      "id": "2026-12-09-stammtisch",
+      "title": "Monatstreffen / Stammtisch",
+      "dateStart": "2026-12-09",
+      "dateEnd": null,
+      "timeDisplay": "18:00",
+      "timeIcal": "180000",
+      "allDay": false,
+      "location": "BSG",
+      "address": "Oderstraße 18, 12051 Berlin",
+      "color": "purple",
+      "category": "Stammtisch",
+      "description": "Unser Monatstreffen am 2. Mittwoch in den Räumen der Berliner Schützen-Gesellschaft. Locker, offen und ohne Anmeldung."
+    }
+  ]
+}
