@@ -14,7 +14,7 @@ a:hover { color: var(--green-deep); }
 .recht-kopf { background: var(--paper); border-bottom: 2px solid var(--green); }
 .recht-kopf-innen { max-width: 860px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .recht-marke { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.recht-marke svg { width: 44px; height: 44px; }
+.recht-marke img { display: block; width: auto; height: 48px; }
 .recht-marke b { font-family: 'Germania One', serif; font-weight: 400; font-size: 1.45rem; line-height: 1; display: block; }
 .recht-marke small { display: block; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-deep); margin-top: 3px; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-size: 1rem; }
