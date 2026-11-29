@@ -6,6 +6,7 @@
     const K = window.ASGKalender, esc = K.esc, KONF = window.ASG_INTERN;
     const $ = id => document.getElementById(id);
     const ENTWURF = 'asg-intern-entwurf', TOKEN = 'asg-intern-github-token', MODUS = 'asg-intern-speicher';
+    const ZUGANG = 'zugang.json', ITERATIONEN = 600000;
 
     const speicherLesen = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const speicherSchreiben = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* privat/gesperrt */ } };
@@ -213,8 +214,8 @@
         knopf.disabled = true; status('Wird veröffentlicht …');
         try {
             if (m === 'github') {
-                const token = speicherLesen(TOKEN);
-                if (!token) { knopf.disabled = false; status('Bitte zuerst den GitHub-Schlüssel hinterlegen', 'fehler'); oeffneEinstellungen(); return; }
+                const token = schluessel();
+                if (!token) { knopf.disabled = false; status('Bitte neu anmelden', 'fehler'); anmeldungZeigen('anmelden'); return; }
                 const msg = `Jahresprogramm aktualisiert (${events.length} Termine, interner Bereich)`;
                 await githubSchreiben('events.json', d.json, msg, token);
                 await githubSchreiben('jahresplan.ics', d.ics, msg, token);
@@ -237,8 +238,8 @@
 
     // ---------- Speicherort ----------
     function oeffneEinstellungen() {
-        const f = $('einstellungenForm'); f.speicher.value = modus(); f.token.value = speicherLesen(TOKEN) || '';
-        $('repoName').textContent = KONF.github.repo; modiSchalten(); $('einstellungenDialog').showModal();
+        const f = $('einstellungenForm'); f.speicher.value = modus();
+        modiSchalten(); $('einstellungenDialog').showModal();
     }
     function modiSchalten() { const m = $('einstellungenForm').speicher.value; document.querySelectorAll('.modus').forEach(el => { el.hidden = el.dataset.modus !== m; }); }
 
@@ -268,10 +269,14 @@
         $('einstellungenForm').addEventListener('submit', () => {
             const f = $('einstellungenForm');
             speicherSchreiben(MODUS, f.speicher.value === KONF.speicher ? null : f.speicher.value);
-            if (f.token.value.trim()) speicherSchreiben(TOKEN, f.token.value.trim());
             aktualisieren();
         });
-        $('tokenVergessen').addEventListener('click', () => { speicherSchreiben(TOKEN, null); $('einstellungenForm').token.value = ''; });
+        $('zugangNeu').addEventListener('click', () => { $('einstellungenDialog').close(); anmeldungZeigen('einrichten', true); });
+        $('anmeldeForm').addEventListener('submit', anmelden);
+        $('einrichtenForm').addEventListener('submit', einrichten);
+        $('einrichtenAbbrechen').addEventListener('click', () => anmeldungZeigen(null));
+        $('abmeldenKnopf').addEventListener('click', abmelden);
+        document.querySelectorAll('.repoName').forEach(el => { el.textContent = KONF.github.repo; });
         $('liste').addEventListener('click', e => {
             const b = e.target.closest('button[data-aktion]'); if (!b) return;
             const ev = events.find(x => x.id === b.dataset.id); if (ev) oeffneTermin(ev, b.dataset.aktion === 'kopieren');
@@ -298,6 +303,85 @@
         aktualisieren();
     }
 
-    verdrahten();
-    laden();
+    // ---------- Anmeldung ----------
+    // GitHub Pages hat keinen Server: Das Passwort entschlüsselt den GitHub-Schlüssel (AES-GCM, Schlüssel aus dem Passwort
+    // per PBKDF2-SHA-256). Ohne Passwort kann niemand veröffentlichen. Mit eigenem Server (speicher: 'server') übernimmt
+    // der Passwortschutz von intern/ (.htaccess) diese Rolle, die Anmeldeseite entfällt dort.
+    const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+    const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    async function schluesselAusPasswort(passwort, salz, iter) {
+        const basis = await crypto.subtle.importKey('raw', new TextEncoder().encode(passwort), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salz, iterations: iter }, basis, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+    async function verschluesseln(text, passwort) {
+        const salz = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        const k = await schluesselAusPasswort(passwort, salz, ITERATIONEN);
+        const daten = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(text));
+        return { version: 1, verfahren: 'PBKDF2-SHA256/AES-GCM', iterationen: ITERATIONEN, salz: b64(salz), iv: b64(iv), daten: b64(daten) };
+    }
+    async function entschluesseln(z, passwort) {
+        const k = await schluesselAusPasswort(passwort, unb64(z.salz), z.iterationen);
+        return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(z.iv) }, k, unb64(z.daten)));
+    }
+    const SITZUNG = 'asg-intern-sitzung';
+    function schluessel() { try { return sessionStorage.getItem(SITZUNG) || speicherLesen(TOKEN); } catch (e) { return speicherLesen(TOKEN); } }
+    function schluesselMerken(token, dauerhaft) {
+        try { sessionStorage.setItem(SITZUNG, token); } catch (e) { /* privat */ }
+        speicherSchreiben(TOKEN, dauerhaft ? token : null);
+    }
+    let zugang = null, gestartet = false;
+    function anmeldungZeigen(art, abbrechbar) {
+        $('anmeldung').hidden = !art; $('hauptbereich').hidden = !!art;
+        $('anmeldeForm').hidden = art !== 'anmelden'; $('einrichtenForm').hidden = art !== 'einrichten';
+        $('einrichtenAbbrechen').hidden = !abbrechbar;
+        $('abmeldenKnopf').hidden = !!art || modus() !== 'github';
+        $('einstellungenKnopf').hidden = !!art && !abbrechbar;
+        if (art) { const f = $(art === 'anmelden' ? 'anmeldeForm' : 'einrichtenForm'); f.reset(); f.querySelector('input').focus(); }
+        else if (!gestartet) { gestartet = true; laden(); }
+    }
+    async function anmelden(e) {
+        e.preventDefault();
+        const f = $('anmeldeForm'), knopf = f.querySelector('[type=submit]');
+        $('anmeldeFehler').textContent = ''; knopf.disabled = true; knopf.textContent = 'Prüfe …';
+        try {
+            const token = await entschluesseln(zugang, f.passwort.value);
+            schluesselMerken(token, f.merken.checked); anmeldungZeigen(null);
+        } catch (err) {
+            $('anmeldeFehler').textContent = 'Passwort falsch.'; f.passwort.select();
+        } finally { knopf.disabled = false; knopf.textContent = 'Anmelden'; }
+    }
+    async function einrichten(e) {
+        e.preventDefault();
+        const f = $('einrichtenForm'), token = f.token.value.trim(), pw = f.passwort.value, knopf = f.querySelector('[type=submit]');
+        const fehlerText = t => { $('einrichtenFehler').textContent = t; return false; };
+        if (!/^(github_pat_|ghp_)\w{20,}$/.test(token)) return fehlerText('Das sieht nicht wie ein GitHub-Schlüssel aus (beginnt mit github_pat_).');
+        if (pw.length < 12) return fehlerText('Das Passwort braucht mindestens 12 Zeichen.');
+        if (pw !== f.passwort2.value) return fehlerText('Die beiden Passwörter stimmen nicht überein.');
+        knopf.disabled = true; knopf.textContent = 'Richte ein …'; $('einrichtenFehler').textContent = '';
+        try {
+            const neu = await verschluesseln(token, pw);
+            await githubSchreiben('intern/' + ZUGANG, JSON.stringify(neu, null, 2) + '\n', 'Interner Bereich: Zugang eingerichtet', token);
+            zugang = neu; schluesselMerken(token, false); anmeldungZeigen(null);
+            status('Zugang eingerichtet – ab jetzt reicht das Passwort', 'ok');
+        } catch (err) {
+            fehlerText('Einrichten fehlgeschlagen: ' + err.message);
+        } finally { knopf.disabled = false; knopf.textContent = 'Einrichten'; }
+    }
+    function abmelden() {
+        if (geaendert() && !confirm('Es gibt ungespeicherte Änderungen. Sie bleiben als Entwurf in diesem Browser. Trotzdem abmelden?')) return;
+        try { sessionStorage.removeItem(SITZUNG); } catch (e) { /* privat */ }
+        speicherSchreiben(TOKEN, null); anmeldungZeigen('anmelden');
+    }
+    async function start() {
+        verdrahten();
+        if (modus() !== 'github') { anmeldungZeigen(null); return; }
+        try {
+            const r = await fetch(ZUGANG, { cache: 'no-store' });
+            zugang = r.ok ? await r.json() : null;
+        } catch (e) { zugang = null; }
+        if (!zugang) anmeldungZeigen('einrichten');
+        else if (schluessel()) anmeldungZeigen(null);
+        else anmeldungZeigen('anmelden');
+    }
+    start();
 })();

@@ -16,11 +16,41 @@
             <nav class="kopf-nav">
                 <a href="../#programm" target="_blank" rel="noopener">Öffentliche Seite ansehen</a>
                 <button type="button" class="link-knopf" id="einstellungenKnopf">Speicherort</button>
+                <button type="button" class="link-knopf" id="abmeldenKnopf" hidden>Abmelden</button>
             </nav>
         </div>
     </header>
 
-    <main class="seite">
+    <section class="anmeldung" id="anmeldung" hidden>
+        <form class="anmelde-karte" id="anmeldeForm" novalidate>
+            <p class="dachzeile">Interner Bereich</p>
+            <h1>Anmelden</h1>
+            <p class="untertitel">Bitte mit dem Passwort der A.S.G. anmelden.</p>
+            <label class="feld">Passwort<input type="password" name="passwort" autocomplete="current-password" required></label>
+            <label class="feld check"><input type="checkbox" name="merken"> auf diesem Gerät angemeldet bleiben</label>
+            <p class="fehler" id="anmeldeFehler" role="alert"></p>
+            <button type="submit" class="knopf">Anmelden</button>
+        </form>
+        <form class="anmelde-karte" id="einrichtenForm" novalidate hidden>
+            <p class="dachzeile">Interner Bereich</p>
+            <h1>Zugang einrichten</h1>
+            <p class="untertitel">Einmalig: GitHub-Schlüssel und ein gemeinsames Passwort festlegen. Der Schlüssel wird mit dem
+                Passwort verschlüsselt gespeichert, danach reicht zum Anmelden das Passwort – auf jedem Gerät.</p>
+            <label class="feld">GitHub-Schlüssel<input type="password" name="token" autocomplete="off" placeholder="github_pat_…" required>
+                <small>Fine-grained Token, nur Repository <code class="repoName"></code>, Berechtigung „Contents: Read and write“</small></label>
+            <label class="feld">Passwort<input type="password" name="passwort" autocomplete="new-password" required minlength="12">
+                <small>mindestens 12 Zeichen, am besten ein Satz – der verschlüsselte Schlüssel ist öffentlich abrufbar</small></label>
+            <label class="feld">Passwort wiederholen<input type="password" name="passwort2" autocomplete="new-password" required></label>
+            <p class="fehler" id="einrichtenFehler" role="alert"></p>
+            <div class="dialog-knoepfe">
+                <button type="button" class="knopf knopf-zweit" id="einrichtenAbbrechen" hidden>Abbrechen</button>
+                <span class="leiste-luecke"></span>
+                <button type="submit" class="knopf">Einrichten</button>
+            </div>
+        </form>
+    </section>
+
+    <main class="seite" id="hauptbereich" hidden>
         <div class="titelzeile">
             <div>
                 <p class="dachzeile">Interner Bereich</p>
@@ -117,14 +147,13 @@
                     </select>
                 </label>
                 <div class="breit modus" data-modus="github">
-                    <p class="dialog-text">Einmalig einen <strong>Fine-grained Token</strong> anlegen: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained, nur Repository <code id="repoName"></code>, Berechtigung <em>Contents: Read and write</em>. Der Schlüssel bleibt nur in diesem Browser.</p>
-                    <label class="feld">GitHub-Schlüssel<input type="password" name="token" autocomplete="off" placeholder="github_pat_…"></label>
+                    <p class="dialog-text">Veröffentlicht direkt ins Repository <code class="repoName"></code>. Den GitHub-Schlüssel schützt das gemeinsame Passwort.</p>
+                    <button type="button" class="knopf knopf-zweit" id="zugangNeu">Passwort oder Schlüssel ändern</button>
                 </div>
                 <div class="breit modus" data-modus="server"><p class="dialog-text">Speichert über <code>api.php</code> auf dem eigenen Webspace. Der Ordner <code>intern/</code> muss dort per Passwort geschützt sein (siehe LIESMICH.md).</p></div>
                 <div class="breit modus" data-modus="datei"><p class="dialog-text">„Veröffentlichen“ lädt <code>events.json</code> und <code>jahresplan.ics</code> herunter. Beide Dateien in den Ordner der Website hochladen.</p></div>
             </div>
             <div class="dialog-knoepfe">
-                <button type="button" class="knopf knopf-zweit" id="tokenVergessen">Schlüssel entfernen</button>
                 <span class="leiste-luecke"></span>
                 <button type="submit" class="knopf">Fertig</button>
             </div>

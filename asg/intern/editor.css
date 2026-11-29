@@ -6,6 +6,7 @@
     --rot: #9b2c24;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 body { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--ink); background: var(--paper); }
 h1, h2 { font-family: 'Germania One', serif; font-weight: 400; color: var(--green); letter-spacing: .5px; }
 h1 { font-size: 2.6rem; line-height: 1.05; }
@@ -88,6 +89,12 @@ code { font-size: .9em; background: var(--paper-2); padding: 0 4px; }
 .fehler { color: var(--rot); font-weight: 600; min-height: 1.2em; margin-top: 8px; }
 .vorschau { margin-top: 10px; font-size: .95rem; color: var(--green-soft); }
 .modus[hidden] { display: none; }
+.anmeldung { min-height: calc(100vh - 70px); display: grid; place-items: center; padding: 30px 16px; }
+.anmeldung[hidden], .anmelde-karte[hidden] { display: none; }
+.anmelde-karte { width: 100%; max-width: 460px; background: var(--paper); border: 1px solid var(--green); padding: 28px 26px;
+    box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line); display: flex; flex-direction: column; gap: 14px; }
+.anmelde-karte h1 { font-size: 2.2rem; }
+.anmelde-karte .knopf[type=submit] { align-self: flex-start; }
 .hinweis[hidden] { display: none; }
 
 @media (max-width: 640px) {
