@@ -16,7 +16,7 @@ code { font-size: .9em; background: var(--paper-2); padding: 0 4px; }
 
 .kopf { background: var(--green); border-bottom: 3px solid var(--gold); }
 .kopf-innen { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.marke { font-family: 'Germania One', serif; font-size: 1.5rem; color: var(--paper); text-decoration: none; }
+.marke { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Germania One', serif; font-size: 1.5rem; color: var(--paper); text-decoration: none; }
 .marke small { font-family: 'EB Garamond', serif; font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-left: 8px; }
 .kopf-nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .kopf-nav a, .link-knopf { min-height: 44px; display: inline-flex; align-items: center; color: var(--paper); font: inherit; font-size: .98rem; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }

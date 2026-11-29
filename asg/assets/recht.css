@@ -1,0 +1,50 @@
+/* A.S.G. zu Berlin – Impressum und Datenschutz im Stil der Startseite (Pergament, Tiefgrün, Messing) */
+@font-face { font-family: 'EB Garamond'; font-weight: 400 700; font-display: swap; src: url('fonts/eb-garamond-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Germania One'; font-weight: 400; font-display: swap; src: url('fonts/germania-one-latin.woff2') format('woff2'); }
+:root { --paper: #f4eede; --paper-2: #ece3cd; --paper-3: #e4d9bd; --ink: #21261d; --ink-soft: #4a4a3c;
+    --green: #1c4530; --green-deep: #12301f; --gold: #b08d46; --gold-deep: #8c6d31; --line: #cdbf9c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100vh; }
+body { display: flex; flex-direction: column; font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.65;
+    color: var(--ink); background: var(--paper); overflow-wrap: break-word; }
+a { color: var(--green); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: var(--green-deep); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.recht-kopf { background: var(--paper); border-bottom: 2px solid var(--green); }
+.recht-kopf-innen { max-width: 860px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.recht-marke { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.recht-marke svg { width: 44px; height: 44px; }
+.recht-marke b { font-family: 'Germania One', serif; font-weight: 400; font-size: 1.45rem; line-height: 1; display: block; }
+.recht-marke small { display: block; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-deep); margin-top: 3px; }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-size: 1rem; }
+
+.legal-section { flex: 1; padding: 56px 20px 72px; }
+.legal-card { max-width: 820px; margin: 0 auto; background: var(--paper); border: 1px solid var(--green); padding: 10px; }
+.legal-card > .legal-innen { border: 1px solid var(--line); padding: 44px 46px; }
+.legal-eyebrow { margin: 0; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-deep); text-align: center; }
+.legal-title { font-family: 'Germania One', serif; font-weight: 400; font-size: 2.8rem; line-height: 1.05; color: var(--ink); text-align: center; margin: 8px 0 14px; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 30px; max-width: 300px; }
+.ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to var(--dir, right), transparent, var(--gold)); }
+.ornament::after { --dir: left; }
+.ornament span { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); }
+.legal-text { font-size: 1.05rem; color: var(--ink); }
+.legal-text p { margin: 0 0 18px; }
+.legal-text h2 { font-family: 'Germania One', serif; font-weight: 400; font-size: 1.55rem; color: var(--green); margin: 34px 0 10px; letter-spacing: .3px; }
+.legal-text h3 { font-size: 1.15rem; color: var(--ink); margin: 24px 0 8px; }
+.legal-text ul { padding-left: 1.2em; }
+.note { background: #fff8e6; border-left: 4px solid var(--gold); padding: 12px 16px; font-size: .95rem; color: var(--ink-soft); }
+
+.site-footer { background: var(--green-deep); color: var(--paper); text-align: center; padding: 34px 20px 30px; border-top: 3px solid var(--gold); }
+.footer-content p { margin: 0 0 12px; font-size: .92rem; color: rgba(244,238,222,.75); }
+.footer-links { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 26px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: .88rem; }
+.footer-links a:hover { color: var(--gold); }
+
+@media (max-width: 600px) {
+    body { font-size: 17px; }
+    .legal-section { padding: 30px 12px 50px; }
+    .legal-card > .legal-innen { padding: 28px 18px; }
+    .legal-title { font-size: 2.1rem; }
+    .recht-marke small { display: none; }
+}

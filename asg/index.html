@@ -174,9 +174,14 @@
             position: relative; min-height: calc(100vh - 92px);
             display: flex; align-items: center; justify-content: center;
             text-align: center; padding: 70px 24px;
-            /* TODO: durch echtes, stimmungsvolles Foto ersetzen (Schießstand / Halle / Berlin) */
-            background: linear-gradient(rgba(15,32,22,0.72), rgba(15,32,22,0.82)), url('https://picsum.photos/seed/asg-hero-hall/1600/1000') center/cover no-repeat;
-            background-attachment: fixed;
+            /* Eigene Bildsprache statt Foto: Zielscheiben-Ringe um das Siegel, Lichtkegel, Tiefgrün.
+               Echtes Foto später: als zusätzliche Ebene vorne mit dunklem Verlauf einsetzen. */
+            background:
+                radial-gradient(ellipse 60% 55% at 50% 42%, rgba(176,141,70,0.20), transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cg fill='none' stroke='%23b08d46' stroke-opacity='.16'%3E%3Ccircle cx='450' cy='450' r='70'/%3E%3Ccircle cx='450' cy='450' r='140'/%3E%3Ccircle cx='450' cy='450' r='210'/%3E%3Ccircle cx='450' cy='450' r='280'/%3E%3Ccircle cx='450' cy='450' r='350'/%3E%3Ccircle cx='450' cy='450' r='420'/%3E%3Cpath d='M450 0v900M0 450h900' stroke-dasharray='2 10'/%3E%3C/g%3E%3C/svg%3E") center 42% / min(1100px, 140vw) no-repeat,
+                radial-gradient(ellipse at 50% 120%, #0b1f14 0%, transparent 60%),
+                linear-gradient(160deg, #1f4a33 0%, #163a27 45%, #0f2a1c 100%);
+            overflow: hidden;
         }
         .hero-inner {
             position: relative; max-width: 760px; width: 100%;
@@ -212,7 +217,7 @@
         .facts-strip .sep { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
 
         /* ---- Über uns: klassischer Prosablock ---- */
-        .intro-prose { text-align: center; }
+        .intro-prose { text-align: left; max-width: 760px; margin-left: auto; margin-right: auto; }
         .intro-prose p { font-size: 1.22rem; color: var(--ink); margin-bottom: 22px; }
         .intro-prose .lead::first-letter {
             font-family: 'Germania One', serif; font-size: 3.6rem; float: left;
@@ -246,7 +251,7 @@
             flex-shrink: 0; width: 54px; text-align: center; line-height: 1.2;
             border-right: 1px solid var(--line); padding-right: 20px;
         }
-        .value-body h4 { font-family: 'Germania One', serif; font-size: 1.5rem; color: var(--green); margin-bottom: 6px; letter-spacing: 0.5px; }
+        .value-body h3 { font-family: 'Germania One', serif; font-size: 1.5rem; color: var(--green); margin-bottom: 6px; letter-spacing: 0.5px; }
         .value-body p { color: var(--ink-soft); font-size: 1.08rem; }
 
         /* ---- Galerie (klassisch gerahmt) ---- */
@@ -257,6 +262,17 @@
         .gallery-card.is-flipped .gallery-inner { transform: rotateY(180deg); }
         .gallery-face { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden;
             background: var(--paper); padding: 8px; border: 1px solid var(--green-soft); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+        .gallery-platz { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
+            border: 1px solid var(--paper-3); }
+        .gallery-platz > svg { width: 74px; height: 74px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18)); }
+        .gallery-platz .gallery-titel { color: inherit; }
+        .ton-1 { background: var(--green); color: var(--paper); }
+        .ton-2 { background: var(--paper-2); color: var(--green); }
+        .ton-3 { background: #2a2f25; color: var(--paper); }
+        .ton-4 { background: var(--gold-deep); color: var(--paper); }
+        .ton-2 .gallery-hinweis { background: var(--green); }
+        .ton-1 .gallery-hinweis, .ton-3 .gallery-hinweis { background: var(--gold); color: var(--green-deep); }
+        .ton-4 .gallery-hinweis { background: var(--green-deep); }
         .gallery-front img { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid var(--paper-3); filter: sepia(0.12) saturate(0.95); }
         .gallery-card:hover .gallery-inner { transform: translateY(-4px); }
         .gallery-card.is-flipped:hover .gallery-inner { transform: rotateY(180deg) translateY(-4px); }
@@ -281,7 +297,7 @@
             display: flex; align-items: center; justify-content: center;
             box-shadow: inset 0 0 0 3px var(--paper), 0 0 0 1px var(--green);
         }
-        .step h4 { font-size: 1.55rem; color: var(--ink); margin-bottom: 10px; }
+        .step h3 { font-size: 1.55rem; color: var(--ink); margin-bottom: 10px; }
         .step p { color: var(--ink-soft); font-size: 1.08rem; max-width: 300px; margin: 0 auto; }
 
         /* ============================ Jahresplan (übernommen) ============================ */
@@ -315,7 +331,8 @@
         .cal-list-date-day { font-family: 'Germania One', serif; font-size: 1.5rem; line-height: 1.05; }
         .cal-list-date-month { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
         .cal-list-body { flex: 1; min-width: 0; }
-        .cal-list-title { font-family: 'Germania One', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+        .cal-list-title { font-family: 'Germania One', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; display: flex; align-items: baseline; gap: 6px 9px; flex-wrap: wrap; }
+        .cal-list-title .cal-list-color-dot { align-self: center; }
         .cal-list-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .cal-list-meta { font-size: 0.95rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 18px; }
         .cal-list-meta span { display: inline-flex; align-items: center; gap: 6px; }
@@ -335,6 +352,9 @@
             background: var(--paper); border: 1px solid var(--green); overflow: hidden;
         }
         .location-map { min-height: 320px; background: var(--paper-2); }
+        .location-bild { margin: 0; display: flex; flex-direction: column; }
+        .location-bild img { flex: 1; width: 100%; min-height: 320px; object-fit: cover; display: block; filter: sepia(0.18) saturate(0.85); }
+        .location-bild figcaption { padding: 9px 14px; font-size: 0.88rem; color: var(--ink-soft); background: var(--paper-2); border-top: 1px solid var(--line); }
         .location-map iframe { width: 100%; height: 100%; min-height: 320px; border: none; display: block; filter: sepia(0.15) saturate(0.9); }
         /* Zwei-Klick-Lösung: Google Maps wird erst nach Klick geladen */
         .map-consent {
@@ -423,7 +443,7 @@
         .footer-brand { font-family: 'Germania One', serif; font-size: 1.9rem; margin-bottom: 6px; letter-spacing: 0.5px; }
         .footer-tag { color: var(--gold); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.78rem; margin-bottom: 26px; }
         .footer-links { list-style: none; display: flex; justify-content: center; gap: 30px; margin-bottom: 22px; flex-wrap: wrap; }
-        .footer-links a { color: var(--paper); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; transition: color 0.2s; }
         .footer-links a:hover { color: var(--gold); }
         .footer-copy { color: rgba(244,238,222,0.6); font-size: 0.9rem; }
 
@@ -471,9 +491,21 @@
             .facts-strip { font-size: 1.05rem; gap: 10px 18px; }
             .map-consent { padding: 30px 20px; }
             .map-consent .btn { padding: 11px 18px; font-size: 0.85rem; }
-            .hero { background-attachment: scroll; }
         }
         @media (max-width: 480px) {
+            .nav-links .nav-cta { padding: 9px 14px; font-size: 0.78rem; letter-spacing: 0.08em; white-space: nowrap; }
+            .nav-brand .wordmark { font-size: 1.25rem; }
+            .hero .subline { letter-spacing: 0.18em; font-size: 0.8rem; }
+            .calendar-card { padding: 10px; }
+            .calendar-inner { padding: 14px 12px; }
+            .cal-list-item { gap: 12px; padding: 12px 2px; }
+            .cal-list-date { width: 52px; }
+            .cal-abo { padding: 16px 14px; }
+            .cal-abo-knoepfe, .cal-abo-knoepfe .btn { width: 100%; }
+            .cal-abo-knoepfe .btn { justify-content: center; white-space: nowrap; letter-spacing: 0.06em; }
+            .gallery-platz > svg { width: 50px; height: 50px; }
+            .gallery-platz .gallery-titel { font-size: 1rem; padding: 0 8px; hyphens: auto; overflow-wrap: anywhere; }
+            .gallery-hinweis { width: 26px; height: 26px; right: 10px; bottom: 10px; }
             .gallery-grid { gap: 12px; }
             .gallery-inner { height: 150px; }
             .gallery-back { padding: 12px 14px; }
@@ -610,35 +642,35 @@
                     <div class="value-row">
                         <div class="value-roman">I</div>
                         <div class="value-body">
-                            <h4>Akademische Gemeinschaft</h4>
+                            <h3>Akademische Gemeinschaft</h3>
                             <p>Wir sind ein <strong>Lebensbund</strong>: Die Verbindung endet nicht mit dem Examen, sondern trägt über alle Fakultäten und Generationen hinweg. Man unterstützt einander im Studium, im Beruf und weit darüber hinaus — vom ersten Schuss bis zum letzten Lied des Abends.</p>
                         </div>
                     </div>
                     <div class="value-row">
                         <div class="value-roman">II</div>
                         <div class="value-body">
-                            <h4>Demokratie und akademische Freiheit</h4>
+                            <h3>Demokratie und akademische Freiheit</h3>
                             <p>Wir treten für die freiheitliche Demokratie ein und ganz besonders für die akademischen Freiheitsrechte: Freiheit von Forschung, Lehre und Meinung. Wer bei uns mitmacht, steht auf diesem Boden.</p>
                         </div>
                     </div>
                     <div class="value-row">
                         <div class="value-roman">III</div>
                         <div class="value-body">
-                            <h4>Offenheit</h4>
+                            <h3>Offenheit</h3>
                             <p>Die A.S.G. steht Männern und Frauen gleichermaßen offen, unabhängig von Nationalität, Herkunft, Religion oder Weltanschauung. Bei uns entscheiden Charakter und die Freude an der gemeinsamen Sache — sonst nichts.</p>
                         </div>
                     </div>
                     <div class="value-row">
                         <div class="value-roman">IV</div>
                         <div class="value-body">
-                            <h4>Sportsgeist</h4>
+                            <h3>Sportsgeist</h3>
                             <p>Ein ruhiger Puls, ein klarer Blick, volle Konzentration im entscheidenden Moment. Wir messen uns gern, treiben einander an und gehen den Weg der stetigen Verbesserung — auf dem Stand wie im Studium.</p>
                         </div>
                     </div>
                     <div class="value-row">
                         <div class="value-roman">V</div>
                         <div class="value-body">
-                            <h4>Fairness</h4>
+                            <h3>Fairness</h3>
                             <p>Sportliche Ehrlichkeit ist für uns Haltung, nicht bloß Regel. Respekt vor Mitstreitern und Gegnern und ein aufrichtiger Umgang prägen uns auf dem Stand wie im Vereinsleben. Wer verliert, gratuliert; wer gewinnt, bleibt bescheiden.</p>
                         </div>
                     </div>
@@ -684,53 +716,53 @@
             <h2 class="sec-title">Impressionen</h2>
             <div class="ornament"><span class="diamond"></span><span class="diamond"></span></div>
 
-            <!-- TODO: durch echte Fotos ersetzen; Texte der Rückseiten passend anpassen -->
+            <!-- Vorderseiten sind gestaltete Kacheln, bis echte Fotos da sind: dann <img> in .gallery-front setzen (ohne gallery-platz) -->
             <div class="gallery-grid">
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Schießabend – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i1/500/380" alt="Impression: Schießabend" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schießabend</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">01</span><span class="gallery-titel">Schießabend</span><span class="gallery-text">Konzentration am Stand der BSG – unter fachkundiger Aufsicht.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Quartalsschießen – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i2/500/380" alt="Impression: Quartalsschießen" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Quartalsschießen</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">02</span><span class="gallery-titel">Quartalsschießen</span><span class="gallery-text">Viermal im Jahr wird es ernst: Wer trifft am besten?</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Kneipe – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i3/500/380" alt="Impression: Kneipe" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kneipe</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">03</span><span class="gallery-titel">Kneipe</span><span class="gallery-text">Lieder, Reden, Gemeinschaft: die Kneipe nach studentischer Tradition.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Stammtisch – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i4/500/380" alt="Impression: Stammtisch" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stammtisch</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">04</span><span class="gallery-titel">Stammtisch</span><span class="gallery-text">Jeden zweiten Mittwoch im Monat – locker, offen, ohne Anmeldung.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Stiftungsfest – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i5/500/380" alt="Impression: Stiftungsfest" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stiftungsfest</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">05</span><span class="gallery-titel">Stiftungsfest</span><span class="gallery-text">Einmal im Jahr feiern wir die Gründung der A.S.G. – 2026 zum zweiten Mal.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Jahresehrung – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i6/500/380" alt="Impression: Jahresehrung" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Jahresehrung</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">06</span><span class="gallery-titel">Jahresehrung</span><span class="gallery-text">Die besten Schützen des Jahres werden zur Weihnachtsfeier geehrt.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Schnupperschießen – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i7/500/380" alt="Impression: Schnupperschießen" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schnupperschießen</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">07</span><span class="gallery-titel">Schnupperschießen</span><span class="gallery-text">Erste Schüsse ohne Vorerfahrung – Sportgerät und Anleitung stellen wir.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Kommers – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front"><img src="https://picsum.photos/seed/asg-i8/500/380" alt="Impression: Kommers" width="500" height="380" loading="lazy" decoding="async"><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kommers</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">08</span><span class="gallery-titel">Kommers</span><span class="gallery-text">Festlich und feierlich: der Kommers nach studentischer Tradition.</span></span>
                     </span>
                 </button>
@@ -748,17 +780,17 @@
             <div class="steps">
                 <div class="step">
                     <div class="numeral">I</div>
-                    <h4>Sag einfach Hallo</h4>
+                    <h3>Sag einfach Hallo</h3>
                     <p>Schreib uns über das Formular unten — oder komm einfach zu einem Termin aus dem <a href="#programm">Jahresplan</a> vorbei.</p>
                 </div>
                 <div class="step">
                     <div class="numeral">II</div>
-                    <h4>Schnupperschießen</h4>
+                    <h3>Schnupperschießen</h3>
                     <p>Lern die Truppe bei einem Schieß- oder Kneipenabend kennen. Die Ausrüstung stellen wir — Du bringst nur Neugier mit.</p>
                 </div>
                 <div class="step">
                     <div class="numeral">III</div>
-                    <h4>Willkommen im Bund</h4>
+                    <h3>Willkommen im Bund</h3>
                     <p>Passt es für beide Seiten, wirst Du Teil der A.S.G. — mit allem, was studentische Gemeinschaft ausmacht.</p>
                 </div>
             </div>
@@ -829,17 +861,10 @@
             <div class="ornament"><span class="diamond"></span><span class="diamond"></span></div>
 
             <div class="location-card">
-                <!-- Zwei-Klick-Lösung: Das Google-Maps-iframe (data-map-src) wird erst nach Klick eingesetzt,
-                     vorher wird keine Verbindung zu Google aufgebaut. -->
-                <div class="location-map" id="locationMap" data-map-src="https://maps.google.com/maps?q=Oderstra%C3%9Fe%2018%2C%2012051%20Berlin&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
-                    <div class="map-consent">
-                        <i data-lucide="map-pin" style="width:30px;height:30px;"></i>
-                        <p class="map-consent-address">BSG Berlin<br>Oderstraße 18, 12051 Berlin</p>
-                        <button type="button" class="btn btn-primary" id="loadMapBtn">Karte laden (Google Maps)</button>
-                        <p class="map-consent-note">Beim Laden der Karte werden Daten, u.&nbsp;a. Deine IP-Adresse, an Google übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-                        <a class="map-consent-link" href="https://www.google.com/maps/search/?api=1&amp;query=Oderstra%C3%9Fe%2018%2C%2012051%20Berlin" target="_blank" rel="noopener">In Google Maps öffnen</a>
-                    </div>
-                </div>
+                <figure class="location-map location-bild">
+                    <img src="assets/bilder/karte-800.webp" srcset="assets/bilder/karte-480.webp 480w, assets/bilder/karte-800.webp 800w, assets/bilder/karte-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="533" loading="lazy" decoding="async" alt="Stadtplan Neukölln mit Markierung an der Oderstraße 18, am Rand des Tempelhofer Felds">
+                    <figcaption>Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Oderstra%C3%9Fe%2018%2C%2012051%20Berlin" target="_blank" rel="noopener">In Google Maps öffnen</a></figcaption>
+                </figure>
                 <div class="location-info">
                     <div class="location-tag">Sportstätte · zu Gast bei der BSG Berlin</div>
                     <div class="location-name">BSG Berlin</div>
@@ -958,7 +983,7 @@
             return `<div class="cal-list-item${naechster ? ' naechster' : ''}" data-event-id="${esc(ev.id)}" role="button" tabindex="0" aria-haspopup="dialog">
                 <div class="cal-list-date"><div class="cal-list-date-wt">${esc(K.WOCHENTAGE_KURZ[K.wochentag(ev.dateStart)])}</div><div class="cal-list-date-day">${esc(+d)}</div><div class="cal-list-date-month">${esc(K.MONATE_KURZ[+m-1])}</div></div>
                 <div class="cal-list-body">
-                    <div class="cal-list-title"><span class="cal-list-color-dot" style="background:${kat ? kat.hex : '#888'};" title="${esc(kat ? kat.name : '')}"></span>${esc(ev.title)}${naechster ? '<span class="cal-badge">Als Nächstes</span>' : ''}</div>
+                    <div class="cal-list-title"><span style="display:inline-flex;align-items:flex-start;gap:9px;"><span class="cal-list-color-dot" style="margin-top:.45em;background:${kat ? kat.hex : '#888'};" title="${esc(kat ? kat.name : '')}"></span><span>${esc(ev.title)}</span></span>${naechster ? '<span class="cal-badge">Als Nächstes</span>' : ''}</div>
                     <div class="cal-list-meta"><span><i data-lucide="clock" style="width:13px;height:13px;"></i> ${esc(K.zeitText(ev))}${esc(tage)}</span>${ev.location ? `<span><i data-lucide="map-pin" style="width:13px;height:13px;"></i> ${esc(ev.location)}</span>` : ''}</div>
                 </div>
                 <i data-lucide="chevron-right" style="width:16px;height:16px;color:#b9ac86;flex-shrink:0;margin-top:4px;"></i>
@@ -967,7 +992,7 @@
         function monateHTML(evs, naechsterId){
             let html = '', monat = '';
             evs.forEach(ev => { const ym = ev.dateStart.slice(0,7);
-                if(ym !== monat){ monat = ym; html += `<h4 class="cal-monat">${esc(K.MONATE[+ym.slice(5)-1])} ${esc(ym.slice(0,4))}</h4>`; }
+                if(ym !== monat){ monat = ym; html += `<h3 class="cal-monat">${esc(K.MONATE[+ym.slice(5)-1])} ${esc(ym.slice(0,4))}</h3>`; }
                 html += terminHTML(ev, ev.id === naechsterId); });
             return html;
         }
@@ -1053,15 +1078,6 @@
         // Offene Antwort bei Größenänderung (z. B. Handy drehen) nachmessen, sonst wird Text abgeschnitten
         window.addEventListener('resize', () => { const b=document.querySelector('.faq-item.active .faq-body'); if(b) b.style.maxHeight = b.scrollHeight + 'px'; }, { passive:true });
 
-        // Karte (Zwei-Klick-Lösung): iframe erst nach Klick einsetzen
-        document.getElementById('loadMapBtn').addEventListener('click', () => {
-            const box = document.getElementById('locationMap'), f = document.createElement('iframe');
-            f.src = box.dataset.mapSrc;
-            f.title = 'Karte: BSG Berlin, Oderstraße 18, 12051 Berlin';
-            f.setAttribute('allowfullscreen', '');
-            f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-            box.innerHTML = ''; box.appendChild(f);
-        });
 
         // Formular
         document.getElementById('bewerbungsForm').addEventListener('submit', function(e){

@@ -5,37 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impressum – A.S.G. zu Berlin</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231c4530'/%3E%3Cg fill='none' stroke='%23c2a049' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3C/g%3E%3Cg stroke='%23eae2cf' stroke-width='2'%3E%3Cline x1='16' y1='2' x2='16' y2='7'/%3E%3Cline x1='16' y1='25' x2='16' y2='30'/%3E%3Cline x1='2' y1='16' x2='7' y2='16'/%3E%3Cline x1='25' y1='16' x2='30' y2='16'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23c2a049'/%3E%3C/svg%3E">
-    <style>
-        html, body { margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; background-color: #ffffff !important; color: #1a1a1a !important; color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        .legal-section { flex: 1; padding: 60px 20px; display: flex; flex-direction: column; align-items: center; }
-        .back-link { text-decoration: none; color: #666; font-size: 15px; margin-bottom: 20px; align-self: flex-start; max-width: 800px; width: 100%; margin-left: auto; margin-right: auto; transition: color 0.2s; }
-        .back-link:hover { color: #2f7d4f; }
-        .legal-card { background: #ffffff; padding: 50px 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eaeaea; max-width: 800px; width: 100%; box-sizing: border-box; }
-        .legal-title { font-size: 28px; margin-top: 0; margin-bottom: 30px; color: #1a1a1a; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; }
-        .legal-text { font-size: 15px; line-height: 1.8; color: #444; }
-        .legal-text p { margin-bottom: 20px; }
-        .legal-text h3 { font-size: 18px; color: #1a1a1a; margin-top: 35px; margin-bottom: 10px; }
-        .legal-text h4 { font-size: 16px; color: #1a1a1a; margin-top: 25px; margin-bottom: 10px; }
-        .legal-text a { color: #2f7d4f; text-decoration: none; font-weight: 500; }
-        .legal-text a:hover { text-decoration: underline; }
-        .note { background: #f4f7f4; border-left: 3px solid #2f7d4f; padding: 12px 16px; border-radius: 6px; font-size: 13px; color: #666; }
-        .site-footer { background-color: #f8f9fa; color: #333; padding: 30px 20px; text-align: center; border-top: 1px solid #eaeaea; width: 100%; margin-top: auto; box-sizing: border-box; }
-        .footer-content p { margin: 0 0 15px 0; font-size: 14px; color: #666; }
-        .footer-links { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 30px; }
-        .footer-links a { color: #333; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s ease-in-out; }
-        .footer-links a:hover { color: #2f7d4f; }
-        @media (max-width: 600px) { .legal-card { padding: 30px 20px; } }
-    </style>
+    <meta name="description" content="Impressum der Akademischen Schützengesellschaft zu Berlin (A.S.G.).">
+    <link rel="stylesheet" href="assets/recht.css">
 </head>
 <body>
-    <section class="legal-section">
-        <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
-        <div class="legal-card">
+    <header class="recht-kopf"><div class="recht-kopf-innen">
+        <a class="recht-marke" href="index.html"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#1c4530"/><circle cx="100" cy="100" r="80" fill="#f4eede"/><circle cx="100" cy="100" r="30" fill="#1c4530"/><circle cx="100" cy="100" r="24" fill="#f4eede"/><circle cx="100" cy="100" r="17" fill="#1c4530"/><circle cx="100" cy="100" r="10" fill="#f4eede"/><circle cx="100" cy="100" r="4" fill="#b08d46"/></svg><span><b>A.S.G. zu Berlin</b><small>Akad. Schützengesellschaft</small></span></a>
+        <a href="index.html" class="back-link">&larr; Zur Startseite</a>
+    </div></header>
+    <main class="legal-section">
+        <div class="legal-card"><div class="legal-innen">
+            <p class="legal-eyebrow">Rechtliches</p>
             <h1 class="legal-title">Impressum</h1>
+            <div class="ornament"><span></span></div>
             <div class="legal-text">
                 <p class="note">Hinweis: Die folgenden Angaben sind Platzhalter. Bitte vor Veröffentlichung durch die tatsächlichen Vereinsdaten ersetzen (Name des Vertretungsberechtigten, Anschrift, Kontakt, ggf. Vereinsregister-Nummer).</p>
 
-                <h3>Angaben gemäß § 5 DDG</h3>
+                <h2>Angaben gemäß § 5 DDG</h2>
                 <p>
                     <strong>Akademische Schützengesellschaft zu Berlin</strong><br>
                     Oderstraße 18<br>
@@ -47,30 +33,32 @@
                     [Name des/der Vorsitzenden]
                 </p>
 
-                <h3>Kontakt</h3>
+                <h2>Kontakt</h2>
                 <p>
                     Telefon: [Telefonnummer]<br>
                     E-Mail: <a href="mailto:kontakt@asg-berlin.de">kontakt@asg-berlin.de</a>
                 </p>
 
-                <h3>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h3>
+                <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
                 <p>Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und sind dazu auch nicht verpflichtet.</p>
 
-                <h3>Haftungsausschluss</h3>
-                <h4>Haftung für Inhalte</h4>
+                <h2>Haftungsausschluss</h2>
+                <h3>Haftung für Inhalte</h3>
                 <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
 
-                <h4>Haftung für Links</h4>
+                <h3>Haftung für Links</h3>
                 <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
             </div>
-        </div>
-    </section>
+        </div></div>
+    </main>
     <footer class="site-footer">
         <div class="footer-content">
             <p>&copy; 2026 Akademische Schützengesellschaft zu Berlin. Alle Rechte vorbehalten.</p>
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>
+                <li><a href="index.html#programm">Jahresplan</a></li>
+                <li><a href="intern/" rel="nofollow">Intern</a></li>
             </ul>
         </div>
     </footer>
