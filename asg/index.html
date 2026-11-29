@@ -270,15 +270,9 @@
         .ton-2 { background: var(--paper-2); color: var(--green); }
         .ton-3 { background: #2a2f25; color: var(--paper); }
         .ton-4 { background: var(--gold-deep); color: var(--paper); }
-        .ton-2 .gallery-hinweis { background: var(--green); }
-        .ton-1 .gallery-hinweis, .ton-3 .gallery-hinweis { background: var(--gold); color: var(--green-deep); }
-        .ton-4 .gallery-hinweis { background: var(--green-deep); }
         .gallery-front img { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid var(--paper-3); filter: sepia(0.12) saturate(0.95); }
         .gallery-card:hover .gallery-inner { transform: translateY(-4px); }
         .gallery-card.is-flipped:hover .gallery-inner { transform: rotateY(180deg) translateY(-4px); }
-        .gallery-hinweis { position: absolute; right: 14px; bottom: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-            background: rgba(28,69,48,0.85); color: var(--gold); }
-        .gallery-hinweis svg { width: 15px; height: 15px; }
         .gallery-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 20px;
             background: var(--green); color: var(--paper); border-color: var(--gold); box-shadow: inset 0 0 0 4px var(--green), inset 0 0 0 5px rgba(176,141,70,0.6); }
         .gallery-nr { font-family: 'Germania One', serif; color: var(--gold); font-size: 0.95rem; letter-spacing: 0.15em; }
@@ -300,51 +294,92 @@
         .step h3 { font-size: 1.55rem; color: var(--ink); margin-bottom: 10px; }
         .step p { color: var(--ink-soft); font-size: 1.08rem; max-width: 300px; margin: 0 auto; }
 
-        /* ============================ Jahresplan (übernommen) ============================ */
-        .calendar-card {
-            background: var(--paper); border: 1px solid var(--green); padding: 22px;
-            width: 100%; margin-top: 50px;
-        }
-        .calendar-inner { border: 1px solid var(--line); padding: 18px; }
-
-        .cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-        .cal-legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--ink-soft); }
-        .cal-legend-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
-
-        /* Jahresprogramm als Liste: Monate als Zwischenüberschriften, vergangene Monate eingeklappt */
-        .cal-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-        .cal-kopf h3 { font-family: 'Germania One', serif; font-weight: 400; font-size: 1.6rem; color: var(--green); letter-spacing: 0.5px; }
-        .cal-kopf .cal-anzahl { color: var(--ink-soft); font-size: 0.98rem; }
-        .cal-vergangen-knopf { display: block; width: 100%; margin: 14px 0 0; padding: 10px 14px; background: var(--paper-2); border: 1px dashed var(--line); color: var(--ink-soft); font: inherit; font-size: 0.98rem; cursor: pointer; text-align: left; }
-        .cal-vergangen-knopf:hover { border-color: var(--green-soft); color: var(--green); }
-        .cal-vergangen { display: none; opacity: 0.72; }
-        .cal-vergangen.offen { display: block; }
-        .cal-monat { font-family: 'Germania One', serif; color: var(--green); font-size: 1.25rem; letter-spacing: 0.5px; margin: 26px 0 4px; display: flex; align-items: center; gap: 12px; }
+        /* ============================ Jahresprogramm ============================ */
+        .calendar-card { margin-top: 50px; background: var(--paper); border: 1px solid var(--green); box-shadow: 0 22px 48px rgba(28,69,48,0.10); overflow: hidden; }
+        /* Kopf: grünes Band mit Jahr und Monatsleiste */
+        .cal-kopf { background: var(--green); color: var(--paper); padding: 26px 30px 0; position: relative; }
+        .cal-kopf::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--gold), #d8bd7a 50%, var(--gold)); }
+        .cal-kopf-zeile { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+        .cal-kopf h3 { font-family: 'Germania One', serif; font-weight: 400; font-size: 2rem; letter-spacing: 0.5px; color: var(--paper); line-height: 1; }
+        .cal-kopf h3 small { font-size: 0.55em; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; font-family: 'EB Garamond', serif; display: block; margin-bottom: 8px; }
+        .cal-anzahl { font-size: 1rem; color: rgba(244,238,222,0.8); }
+        .cal-anzahl b { font-family: 'Germania One', serif; font-weight: 400; font-size: 1.5rem; color: var(--gold); margin-right: 4px; }
+        .cal-monate { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 22px; }
+        .cal-monat-chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 14px; border: 0; background: none; color: rgba(244,238,222,0.45);
+            font: inherit; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: default; }
+        .cal-monat-chip::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+        .cal-monat-chip.hat { color: var(--paper); cursor: pointer; }
+        .cal-monat-chip.hat::after { background: var(--gold); box-shadow: 0 0 0 3px rgba(176,141,70,0.25); }
+        .cal-monat-chip.hat:hover { color: var(--gold); }
+        .cal-monat-chip.neujahr { border-left: 1px solid rgba(176,141,70,0.45); }
+        .cal-monat-chip em { position: absolute; top: -9px; left: 4px; font-style: normal; font-size: 0.62rem; color: var(--gold); letter-spacing: 0.05em; }
+        .cal-monat-chip.jetzt::before { content: ''; position: absolute; left: 18%; right: 18%; bottom: 0; height: 3px; background: var(--paper); z-index: 1; }
+        .cal-monat-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+        .cal-rumpf { padding: 30px 30px 10px; }
+        /* Nächster Termin als Hervorhebung */
+        .cal-next { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 22px 24px; background: linear-gradient(135deg, #fffaf0, var(--paper-2));
+            border: 1px solid var(--line); border-left: 4px solid var(--gold); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .cal-next:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(28,69,48,0.10); }
+        .cal-next-label { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 4px; }
+        .cal-next-titel { font-family: 'Germania One', serif; font-size: 1.7rem; line-height: 1.1; color: var(--ink); margin-bottom: 8px; }
+        .cal-countdown { text-align: center; padding-left: 22px; border-left: 1px solid var(--line); min-width: 110px; }
+        .cal-countdown b { display: block; font-family: 'Germania One', serif; font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--green); }
+        .cal-countdown span { font-size: 0.85rem; color: var(--ink-soft); letter-spacing: 0.06em; }
+        /* Abreißkalender-Blatt */
+        .cal-blatt { width: 64px; flex-shrink: 0; text-align: center; background: #fffdf6; border: 1px solid var(--line); box-shadow: 0 3px 0 var(--paper-3); }
+        .cal-blatt-wt { background: var(--blatt, var(--green)); color: var(--paper); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 0 2px; }
+        .cal-blatt-tag { font-family: 'Germania One', serif; font-size: 1.75rem; line-height: 1.05; color: var(--ink); padding-top: 4px; }
+        .cal-blatt-mon { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-deep); padding-bottom: 5px; }
+        .cal-next .cal-blatt { width: 78px; }
+        .cal-next .cal-blatt-tag { font-size: 2.2rem; }
+        .cal-monat { font-family: 'Germania One', serif; color: var(--green); font-size: 1.3rem; letter-spacing: 0.5px; margin: 30px 0 6px; display: flex; align-items: center; gap: 14px; scroll-margin-top: 110px; }
         .cal-monat::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-        .cal-list-item { display: flex; align-items: flex-start; gap: 16px; padding: 14px 6px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.15s; }
+        .cal-list-item { display: flex; align-items: center; gap: 18px; padding: 14px 10px; border-bottom: 1px solid rgba(205,191,156,0.6); cursor: pointer; transition: background 0.15s; }
         .cal-list-item:last-child { border-bottom: none; }
         .cal-list-item:hover { background: rgba(176,141,70,0.08); }
-        .cal-list-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-        .cal-list-item.naechster { background: rgba(47,93,67,0.07); box-shadow: inset 3px 0 0 var(--gold); }
-        .cal-list-date { width: 58px; text-align: center; background: var(--green); color: var(--paper); border-radius: 2px; padding: 7px 4px 8px; flex-shrink: 0; }
-        .cal-list-date-wt { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
-        .cal-list-date-day { font-family: 'Germania One', serif; font-size: 1.5rem; line-height: 1.05; }
-        .cal-list-date-month { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+        .cal-list-item:focus-visible, .cal-next:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
         .cal-list-body { flex: 1; min-width: 0; }
-        .cal-list-title { font-family: 'Germania One', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 4px; display: flex; align-items: baseline; gap: 6px 9px; flex-wrap: wrap; }
-        .cal-list-title .cal-list-color-dot { align-self: center; }
-        .cal-list-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-        .cal-list-meta { font-size: 0.95rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 18px; }
-        .cal-list-meta span { display: inline-flex; align-items: center; gap: 6px; }
-        .cal-badge { font-family: 'EB Garamond', serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper); background: var(--gold-deep); padding: 1px 7px; border-radius: 2px; }
-        .cal-leer { padding: 22px 6px; color: var(--ink-soft); font-style: italic; }
-
-        /* Kalender abonnieren */
-        .cal-abo { margin-top: 22px; padding: 18px 20px; background: var(--paper-2); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-        .cal-abo-text { flex: 1 1 260px; color: var(--ink-soft); font-size: 0.98rem; }
-        .cal-abo-text strong { display: block; font-family: 'Germania One', serif; font-weight: 400; color: var(--green); font-size: 1.15rem; letter-spacing: 0.4px; }
+        .cal-list-title { font-family: 'Germania One', serif; font-size: 1.25rem; line-height: 1.15; color: var(--ink); margin-bottom: 6px; }
+        .cal-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 0.96rem; color: var(--ink-soft); }
+        .cal-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .cal-kat { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+            color: var(--kat); background: color-mix(in srgb, var(--kat) 13%, transparent); border: 1px solid color-mix(in srgb, var(--kat) 35%, transparent); }
+        .cal-pfeil { color: var(--gold); flex-shrink: 0; }
+        .cal-leer { padding: 18px 4px 6px; color: var(--ink-soft); font-style: italic; text-align: center; }
+        .cal-vergangen-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 14px 0 4px; padding: 0; background: none; border: 0;
+            color: var(--ink-soft); font: inherit; font-size: 0.98rem; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+        .cal-vergangen-knopf:hover { color: var(--green); text-decoration-color: var(--gold); }
+        .cal-vergangen { display: none; opacity: 0.62; }
+        .cal-vergangen.offen { display: block; }
+        /* Abo */
+        .cal-abo { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 22px; padding: 22px 30px; background: var(--paper-2); border-top: 1px solid var(--line); }
+        .cal-abo-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--gold); flex-shrink: 0; }
+        .cal-abo-icon svg { width: 22px; height: 22px; }
+        .cal-abo-text { flex: 1 1 240px; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.45; }
+        .cal-abo-text strong { display: block; font-family: 'Germania One', serif; font-weight: 400; color: var(--ink); font-size: 1.25rem; letter-spacing: 0.3px; }
         .cal-abo-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
-        .cal-abo-knoepfe .btn { padding: 10px 16px; font-size: 0.98rem; }
+        .abo-knopf { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; font: inherit; font-size: 1rem; font-weight: 600;
+            text-decoration: none; border-radius: 2px; border: 1px solid var(--green); color: var(--green); background: #fffdf6; transition: background 0.2s, color 0.2s; white-space: nowrap; }
+        .abo-knopf:hover { background: var(--green); color: var(--paper); }
+        .abo-knopf.haupt { background: var(--green); color: var(--paper); }
+        .abo-knopf.haupt:hover { background: var(--green-deep); }
+        .abo-knopf svg { width: 17px; height: 17px; }
+        @media (max-width: 760px) {
+            .cal-kopf { padding: 22px 18px 0; }
+            .cal-kopf h3 { font-size: 1.6rem; }
+            .cal-monat-chip { font-size: 0.66rem; letter-spacing: 0; }
+            .cal-rumpf { padding: 22px 16px 6px; }
+            .cal-next { grid-template-columns: auto 1fr; padding: 16px; gap: 16px; }
+            .cal-next-titel { font-size: 1.35rem; }
+            .cal-countdown { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; text-align: left; padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+            .cal-countdown b { display: inline; font-size: 1.5rem; }
+            .cal-list-item { gap: 14px; padding: 12px 4px; }
+            .cal-blatt { width: 56px; }
+            .cal-pfeil { display: none; }
+            .cal-abo { padding: 20px 16px; }
+            .cal-abo-knoepfe, .abo-knopf { width: 100%; }
+        }
+        @media (max-width: 400px) { .cal-monate { grid-template-columns: repeat(6, 1fr); } }
 
         /* ============================ Location (eine, übernommen) ============================ */
         .location-card {
@@ -455,6 +490,27 @@
         @keyframes modal-pop { 0% { opacity: 0; transform: translateY(20px) scale(0.96); } 100% { opacity: 1; transform: none; } }
         .modal-overlay.show .modal-content { animation: modal-pop 0.3s cubic-bezier(0.16,1,0.3,1) both; }
         .modal-icon { width: 56px; height: 56px; margin: 0 auto 18px; color: var(--green); }
+        /* Danke-Fenster: drei Salutschüsse in die Luft (Mündungsblitz, Leuchtspur, Funken, Rauch) */
+        .salut { display: block; width: 100%; max-width: 280px; height: auto; margin: -2px auto 16px; overflow: visible; }
+        .salut .lauf { fill: var(--green); stroke: var(--green-deep); stroke-width: 0.6; transform-box: fill-box; transform-origin: 50% 0; }
+        .salut .spur { stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; fill: none; stroke-dasharray: 80; stroke-dashoffset: 80; opacity: 0; }
+        .salut .blitz { fill: #f1c45a; }
+        .salut .blitz { transform-box: fill-box; transform-origin: center; opacity: 0; }
+        .salut .rauch { fill: #b9b2a0; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .salut .funken circle { fill: var(--gold); opacity: 0; }
+        .salut.los .blitz { animation: salut-blitz 0.45s ease-out var(--v) both; }
+        .salut.los .spur { animation: salut-spur 0.9s ease-out var(--v) both; }
+        .salut.los .rauch { animation: salut-rauch 2.4s ease-out calc(var(--v) + 0.35s) both; }
+        .salut.los .rauch.r2 { animation-delay: calc(var(--v) + 0.5s); }
+        .salut.los .funken circle { animation: salut-funke 0.9s ease-out calc(var(--v) + 0.3s) both; }
+        .salut.los .lauf { animation: salut-rueckstoss 0.3s ease-out var(--v) both; }
+        @keyframes salut-blitz { 0% { opacity: 0; transform: scale(0.2); } 25% { opacity: 1; transform: scale(1.35); } 100% { opacity: 0; transform: scale(0.6); } }
+        @keyframes salut-spur { 0% { opacity: 1; stroke-dashoffset: 80; } 45% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+        @keyframes salut-rauch { 0% { opacity: 0; transform: translateY(0) scale(0.4); } 20% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-16px) scale(2.2); } }
+        @keyframes salut-funke { 0% { opacity: 1; transform: translate(0,0); } 100% { opacity: 0; transform: translate(var(--fx, 0), 14px); } }
+        @keyframes salut-rueckstoss { 0%, 100% { transform: none; } 30% { transform: translateY(5px); } }
+        .salut.los .funken circle:nth-child(1) { --fx: -6px; } .salut.los .funken circle:nth-child(2) { --fx: 6px; } .salut.los .funken circle:nth-child(4) { --fx: -4px; } .salut.los .funken circle:nth-child(5) { --fx: 4px; }
+        @media (prefers-reduced-motion: reduce) { .salut.los * { animation: none !important; } .salut .rauch { opacity: 0.5; } }
         .modal-title { font-family: 'Germania One', serif; font-size: 1.7rem; color: var(--ink); margin-bottom: 10px; }
         .modal-text { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 26px; }
         .ev-modal-close-btn { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 2px; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -496,16 +552,8 @@
             .nav-links .nav-cta { padding: 9px 14px; font-size: 0.78rem; letter-spacing: 0.08em; white-space: nowrap; }
             .nav-brand .wordmark { font-size: 1.25rem; }
             .hero .subline { letter-spacing: 0.18em; font-size: 0.8rem; }
-            .calendar-card { padding: 10px; }
-            .calendar-inner { padding: 14px 12px; }
-            .cal-list-item { gap: 12px; padding: 12px 2px; }
-            .cal-list-date { width: 52px; }
-            .cal-abo { padding: 16px 14px; }
-            .cal-abo-knoepfe, .cal-abo-knoepfe .btn { width: 100%; }
-            .cal-abo-knoepfe .btn { justify-content: center; white-space: nowrap; letter-spacing: 0.06em; }
             .gallery-platz > svg { width: 50px; height: 50px; }
             .gallery-platz .gallery-titel { font-size: 1rem; padding: 0 8px; hyphens: auto; overflow-wrap: anywhere; }
-            .gallery-hinweis { width: 26px; height: 26px; right: 10px; bottom: 10px; }
             .gallery-grid { gap: 12px; }
             .gallery-inner { height: 150px; }
             .gallery-back { padding: 12px 14px; }
@@ -688,21 +736,21 @@
             <p class="sec-intro" style="margin-top:20px;">Schießabende, Wettkämpfe, Kneipen und Stammtische — die richtige Mischung aus sportlichem Anspruch und studentischer Geselligkeit.</p>
 
             <div class="calendar-card">
-                <div class="calendar-inner">
-                    <div class="cal-kopf">
-                        <h3 id="calJahrTitel">Jahresprogramm</h3>
+                <div class="cal-kopf">
+                    <div class="cal-kopf-zeile">
+                        <h3 id="calJahrTitel"><small>Die nächsten zwölf Monate</small>Jahresprogramm</h3>
                         <span class="cal-anzahl" id="calAnzahl"></span>
                     </div>
-                    <div id="calVergangenBox"></div>
-                    <div class="cal-list" id="calList" aria-live="polite"><p class="cal-leer">Termine werden geladen …</p></div>
-                    <div class="cal-legend" id="calLegende"></div>
-                    <div class="cal-abo">
-                        <div class="cal-abo-text"><strong>Kalender abonnieren</strong>Alle Termine automatisch im eigenen Kalender – Änderungen kommen von selbst nach.</div>
-                        <div class="cal-abo-knoepfe">
-                            <a class="btn btn-primary" id="aboGoogle" href="#" target="_blank" rel="noopener"><i data-lucide="calendar-plus" style="width:16px;height:16px;"></i> Google Kalender</a>
-                            <a class="btn btn-ghost" id="aboWebcal" href="#"><i data-lucide="calendar" style="width:16px;height:16px;"></i> Apple / Outlook</a>
-                            <a class="btn btn-ghost" id="aboDatei" href="jahresplan.ics" download="asg-berlin-jahresprogramm.ics"><i data-lucide="download" style="width:16px;height:16px;"></i> .ics</a>
-                        </div>
+                    <div class="cal-monate" id="calMonate" role="group" aria-label="Monate des Jahresprogramms"></div>
+                </div>
+                <div class="cal-rumpf" id="calList" aria-live="polite"><p class="cal-leer">Termine werden geladen …</p></div>
+                <div class="cal-abo">
+                    <span class="cal-abo-icon"><i data-lucide="calendar-plus"></i></span>
+                    <div class="cal-abo-text"><strong>Kalender abonnieren</strong>Alle Termine im eigenen Kalender – Änderungen kommen von selbst nach.</div>
+                    <div class="cal-abo-knoepfe">
+                        <a class="abo-knopf haupt" id="aboGoogle" href="#" target="_blank" rel="noopener"><i data-lucide="calendar-plus"></i> Google Kalender</a>
+                        <a class="abo-knopf" id="aboWebcal" href="#"><i data-lucide="calendar"></i> Apple / Outlook</a>
+                        <a class="abo-knopf" id="aboDatei" href="jahresplan.ics" download="asg-berlin-jahresprogramm.ics" title="Kalenderdatei herunterladen"><i data-lucide="download"></i> .ics</a>
                     </div>
                 </div>
             </div>
@@ -720,49 +768,49 @@
             <div class="gallery-grid">
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Schießabend – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schießabend</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schießabend</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">01</span><span class="gallery-titel">Schießabend</span><span class="gallery-text">Konzentration am Stand der BSG – unter fachkundiger Aufsicht.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Quartalsschießen – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Quartalsschießen</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Quartalsschießen</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">02</span><span class="gallery-titel">Quartalsschießen</span><span class="gallery-text">Viermal im Jahr wird es ernst: Wer trifft am besten?</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Kneipe – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kneipe</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kneipe</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">03</span><span class="gallery-titel">Kneipe</span><span class="gallery-text">Lieder, Reden, Gemeinschaft: die Kneipe nach studentischer Tradition.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Stammtisch – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stammtisch</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stammtisch</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">04</span><span class="gallery-titel">Stammtisch</span><span class="gallery-text">Jeden zweiten Mittwoch im Monat – locker, offen, ohne Anmeldung.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Stiftungsfest – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stiftungsfest</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-2"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Stiftungsfest</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">05</span><span class="gallery-titel">Stiftungsfest</span><span class="gallery-text">Einmal im Jahr feiern wir die Gründung der A.S.G. – 2026 zum zweiten Mal.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Jahresehrung – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Jahresehrung</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-1"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Jahresehrung</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">06</span><span class="gallery-titel">Jahresehrung</span><span class="gallery-text">Die besten Schützen des Jahres werden zur Weihnachtsfeier geehrt.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Schnupperschießen – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schnupperschießen</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-4"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Schnupperschießen</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">07</span><span class="gallery-titel">Schnupperschießen</span><span class="gallery-text">Erste Schüsse ohne Vorerfahrung – Sportgerät und Anleitung stellen wir.</span></span>
                     </span>
                 </button>
                 <button type="button" class="gallery-card" aria-pressed="false" aria-label="Kommers – Bild umdrehen">
                     <span class="gallery-inner">
-                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kommers</span><span class="gallery-hinweis" aria-hidden="true"><i data-lucide="refresh-cw"></i></span></span>
+                        <span class="gallery-face gallery-front gallery-platz ton-3"><svg aria-hidden="true"><use href="#asg-seal"></use></svg><span class="gallery-titel">Kommers</span></span>
                         <span class="gallery-face gallery-back"><span class="gallery-nr">08</span><span class="gallery-titel">Kommers</span><span class="gallery-text">Festlich und feierlich: der Kommers nach studentischer Tradition.</span></span>
                     </span>
                 </button>
@@ -815,10 +863,6 @@
                     <div class="form-group">
                         <label class="form-label" for="f-nachname">Nachname*</label>
                         <input type="text" id="f-nachname" autocomplete="family-name" name="Nachname" class="form-input" placeholder="Dein Nachname" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="f-hochschule">Hochschule / Studiengang</label>
-                        <input type="text" id="f-hochschule" name="Hochschule" class="form-input" placeholder="z. B. TU Berlin, Maschinenbau">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="f-email">E-Mail-Adresse*</label>
@@ -948,11 +992,28 @@
     <!-- ============================ MODALS ============================ -->
     <div id="successModal" class="modal-overlay">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="successModalTitle"><div class="modal-inner">
-            <div class="modal-icon">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-            </div>
+            <svg class="salut" viewBox="0 0 240 130" aria-hidden="true">
+                    <g class="schuss" style="--v:0.35s" transform="translate(60 0)">
+                        <path class="spur" d="M0 70 L-20 10"/>
+                        <circle class="rauch" cx="-20" cy="12" r="7"/><circle class="rauch r2" cx="-16" cy="16" r="5"/>
+                        <g class="funken" transform="translate(-20 10)"><circle r="2" cx="-9" cy="-4"/><circle r="2" cx="9" cy="-6"/><circle r="1.6" cx="0" cy="-11"/><circle r="1.6" cx="-6" cy="7"/><circle r="1.6" cx="7" cy="6"/></g>
+                        <g transform="translate(0 70) rotate(-18.4)"><g transform="scale(0.52)"><path class="lauf" d="M-1.4 0h2.8v50h1.9v14l1.4 3.5v20l4 21.5h-11.2l2.6-21.5v-20l-1.2-3.5v-14h-0.3Z"/></g><path class="blitz" d="M0-12 3-5 11-3 4 1 6 9 0 4-6 9-4 1-11-3-3-5Z"/></g>
+                    </g>
+                    <g class="schuss" style="--v:0.90s" transform="translate(120 0)">
+                        <path class="spur" d="M0 70 L0 10"/>
+                        <circle class="rauch" cx="0" cy="12" r="7"/><circle class="rauch r2" cx="4" cy="16" r="5"/>
+                        <g class="funken" transform="translate(0 10)"><circle r="2" cx="-9" cy="-4"/><circle r="2" cx="9" cy="-6"/><circle r="1.6" cx="0" cy="-11"/><circle r="1.6" cx="-6" cy="7"/><circle r="1.6" cx="7" cy="6"/></g>
+                        <g transform="translate(0 70) rotate(0.0)"><g transform="scale(0.52)"><path class="lauf" d="M-1.4 0h2.8v50h1.9v14l1.4 3.5v20l4 21.5h-11.2l2.6-21.5v-20l-1.2-3.5v-14h-0.3Z"/></g><path class="blitz" d="M0-12 3-5 11-3 4 1 6 9 0 4-6 9-4 1-11-3-3-5Z"/></g>
+                    </g>
+                    <g class="schuss" style="--v:1.45s" transform="translate(180 0)">
+                        <path class="spur" d="M0 70 L20 10"/>
+                        <circle class="rauch" cx="20" cy="12" r="7"/><circle class="rauch r2" cx="24" cy="16" r="5"/>
+                        <g class="funken" transform="translate(20 10)"><circle r="2" cx="-9" cy="-4"/><circle r="2" cx="9" cy="-6"/><circle r="1.6" cx="0" cy="-11"/><circle r="1.6" cx="-6" cy="7"/><circle r="1.6" cx="7" cy="6"/></g>
+                        <g transform="translate(0 70) rotate(18.4)"><g transform="scale(0.52)"><path class="lauf" d="M-1.4 0h2.8v50h1.9v14l1.4 3.5v20l4 21.5h-11.2l2.6-21.5v-20l-1.2-3.5v-14h-0.3Z"/></g><path class="blitz" d="M0-12 3-5 11-3 4 1 6 9 0 4-6 9-4 1-11-3-3-5Z"/></g>
+                    </g>
+            </svg>
             <h3 class="modal-title" id="successModalTitle">Danke für Deine Nachricht!</h3>
-            <p class="modal-text">Wir haben Deine Anfrage erhalten und melden uns in Kürze bei Dir. Gut Schuss!</p>
+            <p class="modal-text">Wir haben Deine Anfrage erhalten und melden uns in Kürze bei Dir. Dir zu Ehren: drei Salutschüsse – Gut Schuss!</p>
             <button type="button" class="btn btn-primary" id="closeModal" style="width:100%; justify-content:center;">Verstanden</button>
         </div></div>
     </div>
@@ -977,39 +1038,56 @@
     <script>
         const K = window.ASGKalender, esc = K.esc;
 
-        function terminHTML(ev, naechster){
-            const [y,m,d] = ev.dateStart.split('-'); const kat = K.FARBE[ev.color];
-            const tage = ev.dateEnd && ev.dateEnd !== ev.dateStart ? ` – ${K.datumDE(ev.dateEnd).slice(0,6)}` : '';
-            return `<div class="cal-list-item${naechster ? ' naechster' : ''}" data-event-id="${esc(ev.id)}" role="button" tabindex="0" aria-haspopup="dialog">
-                <div class="cal-list-date"><div class="cal-list-date-wt">${esc(K.WOCHENTAGE_KURZ[K.wochentag(ev.dateStart)])}</div><div class="cal-list-date-day">${esc(+d)}</div><div class="cal-list-date-month">${esc(K.MONATE_KURZ[+m-1])}</div></div>
-                <div class="cal-list-body">
-                    <div class="cal-list-title"><span style="display:inline-flex;align-items:flex-start;gap:9px;"><span class="cal-list-color-dot" style="margin-top:.45em;background:${kat ? kat.hex : '#888'};" title="${esc(kat ? kat.name : '')}"></span><span>${esc(ev.title)}</span></span>${naechster ? '<span class="cal-badge">Als Nächstes</span>' : ''}</div>
-                    <div class="cal-list-meta"><span><i data-lucide="clock" style="width:13px;height:13px;"></i> ${esc(K.zeitText(ev))}${esc(tage)}</span>${ev.location ? `<span><i data-lucide="map-pin" style="width:13px;height:13px;"></i> ${esc(ev.location)}</span>` : ''}</div>
-                </div>
-                <i data-lucide="chevron-right" style="width:16px;height:16px;color:#b9ac86;flex-shrink:0;margin-top:4px;"></i>
-            </div>`;
+        const tageBis = d => { const [y,m,t] = d.split('-').map(Number), h = new Date(); return Math.round((Date.UTC(y,m-1,t) - Date.UTC(h.getFullYear(), h.getMonth(), h.getDate())) / 86400000); };
+        function blattHTML(ev){
+            const [, m, d] = ev.dateStart.split('-'), kat = K.FARBE[ev.color];
+            return `<div class="cal-blatt" style="--blatt:${kat ? kat.hex : '#1c4530'}"><div class="cal-blatt-wt">${esc(K.WOCHENTAGE_KURZ[K.wochentag(ev.dateStart)])}</div><div class="cal-blatt-tag">${+d}</div><div class="cal-blatt-mon">${esc(K.MONATE_KURZ[+m-1])}</div></div>`;
         }
-        function monateHTML(evs, naechsterId){
+        function metaHTML(ev){
+            const kat = K.FARBE[ev.color], bis = ev.dateEnd && ev.dateEnd !== ev.dateStart ? ` – ${K.datumDE(ev.dateEnd).slice(0,6)}` : '';
+            return `<div class="cal-meta">${kat ? `<span class="cal-kat" style="--kat:${kat.hex}">${esc(kat.kurz)}</span>` : ''}<span><i data-lucide="clock" style="width:14px;height:14px;"></i> ${esc(K.zeitText(ev))}${esc(bis)}</span>${ev.location ? `<span><i data-lucide="map-pin" style="width:14px;height:14px;"></i> ${esc(ev.location)}</span>` : ''}</div>`;
+        }
+        function terminHTML(ev){
+            return `<div class="cal-list-item" data-event-id="${esc(ev.id)}" role="button" tabindex="0" aria-haspopup="dialog">${blattHTML(ev)}
+                <div class="cal-list-body"><div class="cal-list-title">${esc(ev.title)}</div>${metaHTML(ev)}</div>
+                <i data-lucide="chevron-right" class="cal-pfeil" style="width:18px;height:18px;"></i></div>`;
+        }
+        function monateHTML(evs, mitAnker){
             let html = '', monat = '';
             evs.forEach(ev => { const ym = ev.dateStart.slice(0,7);
-                if(ym !== monat){ monat = ym; html += `<h3 class="cal-monat">${esc(K.MONATE[+ym.slice(5)-1])} ${esc(ym.slice(0,4))}</h3>`; }
-                html += terminHTML(ev, ev.id === naechsterId); });
+                if(ym !== monat){ monat = ym; html += `<h3 class="cal-monat"${mitAnker ? ` id="monat-${ym}"` : ''}>${esc(K.MONATE[+ym.slice(5)-1])} ${esc(ym.slice(0,4))}</h3>`; }
+                html += terminHTML(ev); });
             return html;
         }
         function renderJahresprogramm(events){
             const alle = K.sortieren(events), heute = K.heute();
             const kommend = alle.filter(ev => (ev.dateEnd || ev.dateStart) >= heute), vorbei = alle.filter(ev => (ev.dateEnd || ev.dateStart) < heute);
-            const jahre = [...new Set(alle.map(ev => ev.dateStart.slice(0,4)))];
-            document.getElementById('calJahrTitel').textContent = 'Jahresprogramm' + (jahre.length ? ' ' + (jahre.length > 1 ? `${jahre[0]}/${jahre[jahre.length-1].slice(2)}` : jahre[0]) : '');
-            document.getElementById('calAnzahl').textContent = kommend.length ? `${kommend.length} ${kommend.length === 1 ? 'Termin' : 'Termine'} geplant` : '';
-            const box = document.getElementById('calVergangenBox');
-            box.innerHTML = vorbei.length ? `<button type="button" class="cal-vergangen-knopf" id="calVergangenKnopf" aria-expanded="false">Vergangene Termine anzeigen (${vorbei.length})</button><div class="cal-vergangen" id="calVergangen">${monateHTML(vorbei)}</div>` : '';
-            if(vorbei.length) document.getElementById('calVergangenKnopf').addEventListener('click', function(){
-                const v = document.getElementById('calVergangen'), offen = v.classList.toggle('offen');
-                this.setAttribute('aria-expanded', offen); this.textContent = (offen ? 'Vergangene Termine ausblenden' : 'Vergangene Termine anzeigen') + ` (${vorbei.length})`;
-            });
-            document.getElementById('calList').innerHTML = kommend.length ? monateHTML(kommend, kommend[0].id) : '<p class="cal-leer">Das neue Programm wird gerade geplant – schau bald wieder vorbei oder abonniere den Kalender.</p>';
-            document.getElementById('calLegende').innerHTML = K.KATEGORIEN.map(k => `<div class="cal-legend-item"><span class="cal-legend-dot" style="background:${k.hex};"></span> ${esc(k.name)}</div>`).join('');
+            // Monatsleiste: die nächsten 12 Monate ab heute; Monate mit Terminen sind anklickbar
+            const [hy, hm] = heute.split('-').map(Number), leiste = [];
+            for(let k = 0; k < 12; k++){ const m0 = hm - 1 + k, y = hy + Math.floor(m0 / 12), m = m0 % 12 + 1; leiste.push(`${y}-${String(m).padStart(2,'0')}`); }
+            const jahre = [...new Set(leiste.filter(ym => kommend.some(e => e.dateStart.startsWith(ym))).map(ym => ym.slice(0,4)))];
+            const jahrText = jahre.length > 1 ? `${jahre[0]}/${jahre[jahre.length-1].slice(2)}` : (jahre[0] || String(hy));
+            document.getElementById('calJahrTitel').innerHTML = `<small>Die nächsten zwölf Monate</small>Jahresprogramm ${esc(jahrText)}`;
+            document.getElementById('calAnzahl').innerHTML = kommend.length ? `<b>${kommend.length}</b>${kommend.length === 1 ? 'Termin' : 'Termine'} geplant` : '';
+            const mitTermin = new Set(kommend.map(e => e.dateStart.slice(0,7)));
+            document.getElementById('calMonate').innerHTML = leiste.map((ym, k) => { const hat = mitTermin.has(ym), mi = +ym.slice(5) - 1, neuJahr = k > 0 && mi === 0;
+                return `<button type="button" class="cal-monat-chip${hat ? ' hat' : ''}${k === 0 ? ' jetzt' : ''}${neuJahr ? ' neujahr' : ''}"${hat ? ` data-monat="${ym}"` : ' tabindex="-1" aria-disabled="true"'} title="${esc(K.MONATE[mi])} ${ym.slice(0,4)}${hat ? '' : ' – keine Termine'}">${esc(K.MONATE_KURZ[mi])}${neuJahr ? `<em>${ym.slice(2,4)}</em>` : ''}</button>`; }).join('');
+            let html = '';
+            if(kommend.length){
+                const n = kommend[0], tage = tageBis(n.dateStart);
+                html += `<div class="cal-next" data-event-id="${esc(n.id)}" role="button" tabindex="0" aria-haspopup="dialog">${blattHTML(n)}
+                    <div><div class="cal-next-label">Nächster Termin</div><div class="cal-next-titel">${esc(n.title)}</div>${metaHTML(n)}</div>
+                    <div class="cal-countdown">${tage <= 0 ? '<b>Heute</b>' : tage === 1 ? '<b>Morgen</b>' : `<span>in</span> <b>${tage}</b> <span>Tagen</span>`}</div></div>`;
+                const rest = kommend.slice(1);
+                html += rest.length ? monateHTML(rest, true) : '<p class="cal-leer">Weitere Termine des Jahres folgen in Kürze – am besten gleich den Kalender abonnieren.</p>';
+            } else html += '<p class="cal-leer">Das neue Programm wird gerade geplant – schau bald wieder vorbei oder abonniere den Kalender.</p>';
+            if(vorbei.length) html += `<button type="button" class="cal-vergangen-knopf" id="calVergangenKnopf" aria-expanded="false"><i data-lucide="chevron-right" style="width:15px;height:15px;"></i> <span>Vergangene Termine anzeigen (${vorbei.length})</span></button><div class="cal-vergangen" id="calVergangen">${monateHTML(vorbei, false)}</div>`;
+            document.getElementById('calList').innerHTML = html;
+            const k = document.getElementById('calVergangenKnopf');
+            if(k) k.addEventListener('click', () => { const v = document.getElementById('calVergangen'), offen = v.classList.toggle('offen');
+                k.setAttribute('aria-expanded', offen); k.querySelector('span').textContent = (offen ? 'Vergangene Termine ausblenden' : 'Vergangene Termine anzeigen') + ` (${vorbei.length})`; });
+            document.getElementById('calMonate').onclick = e => { const b = e.target.closest('[data-monat]'); if(!b) return;
+                const ziel = document.getElementById('monat-' + b.dataset.monat) || document.querySelector('.cal-next'); if(ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
         }
 
         // ---- Modals: öffnen/schließen mit Fokus-Rückgabe, Escape schließt ----
@@ -1051,7 +1129,6 @@
             allEvents = events;
             renderJahresprogramm(events); lucide.createIcons();
             bindEventOpen(document.getElementById('calList'));
-            bindEventOpen(document.getElementById('calVergangenBox'));
         }
         document.getElementById('aboGoogle').href = K.googleAboUrl();
         document.getElementById('aboWebcal').href = K.webcalUrl();
@@ -1085,10 +1162,16 @@
             const form = e.target, btn = form.querySelector('button[type="submit"]'), orig = btn.textContent;
             btn.textContent = 'Wird gesendet...'; btn.style.opacity = '0.7'; btn.disabled = true;
             fetch(form.action, { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} })
-                .then(r => { if(r.ok){ form.reset(); openModal(document.getElementById('successModal'), document.getElementById('closeModal')); } else alert('Hoppla! Da ist etwas schiefgelaufen. Bitte später erneut versuchen.'); })
+                .then(r => { if(r.ok){ form.reset(); dankeZeigen(); } else alert('Hoppla! Da ist etwas schiefgelaufen. Bitte später erneut versuchen.'); })
                 .catch(() => alert('Fehler beim Senden der Daten.'))
                 .finally(() => { btn.textContent = orig; btn.style.opacity = '1'; btn.disabled = false; });
         });
+        // Danke-Fenster mit Salutschüssen; Vorschau ohne Abschicken: ?salut an die Adresse hängen
+        function dankeZeigen(){
+            const s = document.querySelector('.salut'); s.classList.remove('los'); void s.getBoundingClientRect(); s.classList.add('los');
+            openModal(document.getElementById('successModal'), document.getElementById('closeModal'));
+        }
+        if(new URLSearchParams(location.search).has('salut')) setTimeout(dankeZeigen, 400);
         document.getElementById('closeModal').addEventListener('click', () => closeModal(document.getElementById('successModal')));
         document.getElementById('successModal').addEventListener('click', function(e){ if(e.target===this) closeModal(this); });
     </script>
