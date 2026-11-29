@@ -183,7 +183,7 @@
             const neu = termin({ ...w, dateStart: d, dateEnd: '', allDay: false }); events.push(neu); neueIds.add(neu.id);
         });
         $('serieDialog').close(); aktualisieren();
-        status(`${tage.length - doppelt.length} Termine angelegt${doppelt.length ? `, ${doppelt.length} gab es schon` : ''} – noch nicht veröffentlicht`, 'ungespeichert');
+        status(`${tage.length - doppelt.length} Termine angelegt${doppelt.length ? `, ${doppelt.length} gab es schon` : ''}, noch nicht veröffentlicht`, 'ungespeichert');
     }
 
     // ---------- Veröffentlichen ----------
@@ -219,7 +219,7 @@
                 const msg = `Jahresprogramm aktualisiert (${events.length} Termine, interner Bereich)`;
                 await githubSchreiben('events.json', d.json, msg, token);
                 await githubSchreiben('jahresplan.ics', d.ics, msg, token);
-                status('Veröffentlicht – in etwa einer Minute auf der Website', 'ok');
+                status('Veröffentlicht. In etwa einer Minute auf der Website', 'ok');
             } else if (m === 'server') {
                 const r = await fetch(KONF.server.api, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-ASG': '1' }, body: JSON.stringify(d) });
                 if (!r.ok) throw new Error(`Server ${r.status}: ${(await r.text()).slice(0, 120)}`);
@@ -227,7 +227,7 @@
             } else {
                 K.herunterladen(d.json, 'events.json', 'application/json');
                 setTimeout(() => K.herunterladen(d.ics, 'jahresplan.ics', 'text/calendar;charset=utf-8'), 400);
-                status('Dateien heruntergeladen – bitte hochladen', 'ok');
+                status('Dateien heruntergeladen, bitte hochladen', 'ok');
             }
             veroeffentlicht = ohneStand(events); neueIds.clear(); speicherSchreiben(ENTWURF, null);
             liste(); $('speichernKnopf').disabled = true;
@@ -290,7 +290,7 @@
             if (!r.ok) throw new Error('HTTP ' + r.status);
             events = ((await r.json()).events || []).map(e => ({ timeEndIcal: null, ...e }));
         } catch (err) {
-            events = []; status('events.json nicht geladen – neue Liste', 'fehler');
+            events = []; status('events.json nicht geladen, neue Liste', 'fehler');
         }
         veroeffentlicht = ohneStand(events);
         const entwurf = speicherLesen(ENTWURF);
@@ -362,7 +362,7 @@
             const neu = await verschluesseln(token, pw);
             await githubSchreiben('intern/' + ZUGANG, JSON.stringify(neu, null, 2) + '\n', 'Interner Bereich: Zugang eingerichtet', token);
             zugang = neu; schluesselMerken(token, false); anmeldungZeigen(null);
-            status('Zugang eingerichtet – ab jetzt reicht das Passwort', 'ok');
+            status('Zugang eingerichtet. Ab jetzt reicht das Passwort', 'ok');
         } catch (err) {
             fehlerText('Einrichten fehlgeschlagen: ' + err.message);
         } finally { knopf.disabled = false; knopf.textContent = 'Einrichten'; }
