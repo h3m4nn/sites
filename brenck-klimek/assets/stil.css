@@ -825,6 +825,20 @@ a[href^="mailto:"], a[href^="tel:"], .kein-umbruch { white-space: nowrap; }
   .start-produkte .karte__mehr { padding: .9rem 1rem 1.1rem; }
 }
 
+/* Vier Kacheln (Gebäudeinstallation vorerst heraus, 03.12.2026): 2 × 2; auf der Startseite ab 80rem eine Reihe
+   (die Übersicht bleibt 2 × 2, sonst brechen die längeren Titel wie „Mikroprozessorsysteme“ mitten im Wort).
+   Mit fünf Kacheln gelten wieder die Regeln oben (3 + 2), es ist nichts umzustellen. */
+@media (min-width: 48rem) {
+  .start-produkte:has(> .karte:nth-child(4):last-child) > .karte:nth-child(n) { grid-column: span 3; }
+}
+@media (min-width: 64rem) {
+  .karten:has(> .karte:nth-child(4):last-child) > .karte:nth-child(n) { grid-column: span 3; }
+}
+@media (min-width: 80rem) {
+  .start-produkte:has(> .karte:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .start-produkte:has(> .karte:nth-child(4):last-child) > .karte:nth-child(n) { grid-column: auto; }
+}
+
 
 /* ---------- Bewegung, Druck ---------- */
 /* Seitenübergänge nur ohne Bewegungsreduktion */
@@ -878,34 +892,3 @@ a[href^="mailto:"], a[href^="tel:"], .kein-umbruch { white-space: nowrap; }
     .dg-klein { font-size: 14px; }
     .dg-mitte { text-anchor: middle; }
     .dg-rechts { text-anchor: end; }
-
-/* Aus bilder/gebaeudeinstallation-system.svg (eingebettete Grafik), angehängt von bauen.py */
-/* Zwei Fassungen wie datenerfassung-system.svg: quer (960 x 520) ab 48rem Fensterbreite, darunter hoch (360 x 640).
-       Farben nur über --diagramm-linie, -flaeche, -akzent, -text. Orange (dick) = Energiefluss, gestrichelt = KNX-Linie. */
-    :root svg.gi-diagramm { display: block; width: 100%; height: auto; aspect-ratio: 960 / 520; }
-    svg.gi-diagramm > svg { display: inline; width: 100%; height: 100%; max-width: none; margin: 0; }
-    svg.gi-diagramm > svg.gi-hoch { display: none; }
-    @media (max-width: 48rem) {
-      :root svg.gi-diagramm { aspect-ratio: 360 / 640; max-width: 26rem; margin-inline: auto; }
-      svg.gi-diagramm > svg.gi-quer { display: none; }
-      svg.gi-diagramm > svg.gi-hoch { display: inline; }
-    }
-    .gi-grund { fill: var(--diagramm-flaeche, #fff); }
-    .gi-haus { fill: none; stroke: var(--diagramm-linie, #1d232a); stroke-width: 2; stroke-linejoin: round; }
-    .gi-dach { fill: none; stroke: var(--diagramm-linie, #1d232a); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-    .gi-kasten { fill: var(--diagramm-flaeche, #fff); stroke: var(--diagramm-linie, #1d232a); stroke-width: 2; }
-    .gi-modul { fill: var(--diagramm-flaeche, #fff); stroke: var(--diagramm-akzent, #FF9818); stroke-width: 3; }
-    .gi-pv { fill: var(--diagramm-flaeche, #fff); stroke: var(--diagramm-akzent, #FF9818); stroke-width: 2.5; stroke-linejoin: round; }
-    .gi-zelle { fill: none; stroke: var(--diagramm-akzent, #FF9818); stroke-width: 1.25; }
-    .gi-leitung { fill: none; stroke: var(--diagramm-linie, #1d232a); stroke-width: 2; }
-    .gi-energie { fill: none; stroke: var(--diagramm-akzent, #FF9818); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-    .gi-stich { fill: none; stroke: var(--diagramm-akzent, #FF9818); stroke-width: 3; }
-    .gi-knx { fill: none; stroke: var(--diagramm-linie, #1d232a); stroke-width: 3; stroke-dasharray: 9 5; }
-    .gi-zone { fill: none; stroke: var(--diagramm-linie, #1d232a); stroke-width: 1.5; stroke-dasharray: 6 5; }
-    .gi-punkt { fill: var(--diagramm-akzent, #FF9818); }
-    .gi-knoten { fill: var(--diagramm-linie, #1d232a); }
-    .gi-schrift { fill: var(--diagramm-text, #1d232a); font-family: "IBM Plex Sans", sans-serif; font-size: 15px; }
-    .gi-fett { font-size: 16px; font-weight: 600; }
-    .gi-klein { font-size: 14px; }
-    .gi-mitte { text-anchor: middle; }
-    .gi-rechts { text-anchor: end; }
